@@ -2331,12 +2331,25 @@
   "rev": 192,
   "title": "somebody home",
   "version": "1.92.0",
-  "date": "2026-12-01T16:00:00Z",
+  "date": "2026-12-01T13:40:00Z",
   "phase": 5,
   "source": {
    "file": "revisions/phase 5 - world depth (r70-)/emberwatch_3_r192-somebody-home.html"
   },
   "asset": "emberwatch-r192-somebody-home.html",
   "notes": "releases/notes/r192.md"
+ },
+ {
+  "tag": "r193",
+  "rev": 193,
+  "title": "every door walked",
+  "version": "1.93.0",
+  "date": "2026-12-01T18:20:00Z",
+  "phase": 5,
+  "source": {
+   "file": "revisions/phase 5 - world depth (r70-)/emberwatch_3_r193-every-door-walked.html"
+  },
+  "asset": "emberwatch-r193-every-door-walked.html",
+  "notes": "releases/notes/r193.md"
  }
 ]

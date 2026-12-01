@@ -216,7 +216,7 @@
   </div>
 </div>
 <div id="puffPanel" role="dialog" aria-modal="true" aria-label="Puffco controls" aria-hidden="true">
-<div id="puffHead"><span>◈ Puffco — r192 Somebody home</span><span class="sp"></span><button id="puffClose" aria-label="Close Puffco controls">✕</button></div>
+<div id="puffHead"><span>◈ Puffco — r193 Every door walked</span><span class="sp"></span><button id="puffClose" aria-label="Close Puffco controls">✕</button></div>
   <div id="puffBody">
     <div id="puffStatus" class="pst">disconnected</div>
     <button class="pbtn primary" id="puffConnect">🔗 Connect device</button>
@@ -7873,7 +7873,7 @@ function openCells(){
 function ensureCell(rec){
   if(rec.cell.built)return;
   const {cx,cz,w:W,d:D}=rec, a=W/2, b=D/2, T=HOME_WALL;
-  const home={x:cx,z:cz,w:W+2*T,d:D+2*T,ry:0,stories:1,shop:null};
+  const home={x:cx,z:cz,w:W+2*T,d:D+2*T,ry:0,stories:1,shop:null,laneFromDoor:true};
   const at=(lx,lz)=>[cx+lx,cz+lz];
   const bins={}, captured=[], lightsBefore=lights.length;
   COLLIDER_CAPTURE=captured;
@@ -7907,16 +7907,21 @@ function furnishCell(rec,cx,cz,a,b,home,at){
   if(!trade){ furnishHome(home,at); return; }
   interiorFill(home,cx,cz);
   const face=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z);
-  home.spots=trade==='forges'?[[cx,cz-b+1.45,face(cx,cz-b+1.45,cx,cz-b),'tend',.1],[cx+.6,cz+.4,face(cx+.6,cz+.4,cx+.6,cz-.3),null,0],[cx-a+1.5,cz+b*.35,face(cx-a+1.5,cz+b*.35,cx-a,cz+b*.35),null,0]]
+  // (r193) The door sweep: the anvil, 0.6 m off the middle, stood within the
+  // player's reach of the lane in from the door, and so did the yard's stool
+  // beside its table in a narrow room. The anvil stands a metre off; in a yard
+  // narrower than 5 m the stool goes to the table's front end.
+  const anvil=[cx+1.0,cz-.3], stool=a<2.5?[cx-a+.8,cz+1.65]:[cx-a+1.65,cz+.4];
+  home.spots=trade==='forges'?[[cx,cz-b+1.45,face(cx,cz-b+1.45,cx,cz-b),'tend',.1],[anvil[0],cz+.4,face(anvil[0],cz+.4,anvil[0],anvil[1]),null,0],[cx-a+1.5,cz+b*.35,face(cx-a+1.5,cz+b*.35,cx-a,cz+b*.35),null,0]]
     :trade==='granary'?[[cx+a-.85,cz+.9,face(cx+a-.85,cz+.9,cx+a-.85,cz),null,0],[cx,cz-b+1.0,face(cx,cz-b+1.0,cx,cz-b),'tend',.1]]
-    :trade==='yards'?[[cx-a+1.65,cz+.4,face(cx-a+1.65,cz+.4,cx-a,cz+.4),'sit',-.08],[cx,cz-b+1.45,face(cx,cz-b+1.45,cx,cz-b),'tend',.1]]
+    :trade==='yards'?[[stool[0],stool[1],face(stool[0],stool[1],cx-a+.8,cz+.4),'sit',-.08],[cx,cz-b+1.45,face(cx,cz-b+1.45,cx,cz-b),'tend',.1]]
     :[[cx-.6,cz-b+2.05,face(cx-.6,cz-b+2.05,cx-.6,cz-b),'sit',-.08],[cx+.6,cz-b+2.05,face(cx+.6,cz-b+2.05,cx+.6,cz-b),'sit',-.08]];
   if(trade==='forges'){
     interiorSolid(1.7,.9,1.0,cx,.45,cz-b+.55,'stone');
     aBox(1.25,.08,.62,cx,.93,cz-b+.55,'amber');
     aBox(1.6,.6,.95,cx,2.25,cz-b+.5,'brick'); aBox(1.2,.35,.7,cx,1.8,cz-b+.48,'dark');
     lamp(cx,1.0,cz-b+1.35,0xff7a30,.62,5.5);
-    aBox(.34,.55,.34,cx+.6,.28,cz-.3,'dark'); aBox(.78,.2,.32,cx+.6,.65,cz-.3,'dark'); addCollider(cx+.6,cz-.3,.42);
+    aBox(.34,.55,.34,anvil[0],.28,anvil[1],'dark'); aBox(.78,.2,.32,anvil[0],.65,anvil[1],'dark'); addCollider(anvil[0],anvil[1],.42);
     interiorBarrel(cx+a-.5,cz-b+.6,false);
     interiorRack(cx-a+.3,cz-.4,Math.PI/2);
     interiorTable(cx-a+.75,cz+b*.35,.9,1.6); addBoxCollider(cx-a+.75,cz+b*.35,.9,1.6);
@@ -7932,7 +7937,7 @@ function furnishCell(rec,cx,cz,a,b,home,at){
     for(let k=0;k<3;k++)interiorCask(cx-a+.65+k*1.15,cz-b+.65);
     interiorRack(cx+a-.3,cz-.3,-Math.PI/2);
     interiorTable(cx-a+.8,cz+.4,1.0,1.9); addBoxCollider(cx-a+.8,cz+.4,1.0,1.9);
-    interiorStool(cx-a+1.65,cz+.4);
+    interiorStool(stool[0],stool[1]);
     aBox(1.8,.08,.3,cx+a-.25,1.6,cz+.9,'wood'); aBox(.5,.3,.25,cx+a-.25,1.35,cz+.6,'dark'); aBox(.5,.3,.25,cx+a-.25,1.35,cz+1.2,'dark');
     lamp(cx,2.0,cz-.2,0xffb060,.45,6);
   }else{
@@ -7983,6 +7988,60 @@ function seatHousehold(rec,home){
     const g=npc.g; npc.homeOut=[g.position.x,g.position.y,g.position.z,g.rotation.y]; npc.homeRoute=npc.route;
     g.position.set(spot[0],spot[4],spot[1]); g.rotation.y=spot[2]; g.visible=true; npc.atHome=rec;
     poseAtHome(npc,spot[3]); });
+}
+// (r192) A door's self-test, for the sweep (tools/probes/probe-door-sweep.js),
+// using the game's own collision and surface functions. A cell is built,
+// checked and released again, so a sweep of all of them leaves nothing behind;
+// any other door's record is checked where it stands.
+function cellRelease(rec){
+  if(!rec.cell.built)return;
+  const g=rec.cell.group; scene.remove(g); g.traverse(o=>{ if(o.isMesh)o.geometry.dispose(); });
+  for(let i=lights.length-1;i>=0;i--)if(lights[i].home===rec){ scene.remove(lights[i].light); lights.splice(i,1); }
+  const k=SURFACES.findIndex(s=>s.kind==='deck'&&s.id===rec.id); if(k>=0)SURFACES.splice(k,1);
+  const b=CELL_BUILT.indexOf(rec); if(b>=0)CELL_BUILT.splice(b,1);
+  rec.cell.built=false; rec.cell.group=null; rec.cellColliders=null; rec.cell.spots=null;
+}
+function doorSelfTest(rec){
+  const r={id:rec.id,kind:rec.kind,fail:[]}, bad=m=>r.fail.push(m);
+  if(colliderBlocked(rec.outsideX,rec.outsideZ))bad('doorstep blocked');
+  if(rec.kind!=='cell'){
+    if(interiorRoomAt(rec.insideX,rec.insideZ)!==rec)bad('inside point not in its room');
+    if(interiorRoomAt(rec.outsideX,rec.outsideZ)===rec)bad('doorstep inside the room');
+    if(colliderBlocked(rec.insideX,rec.insideZ))bad('inside point blocked');
+    return r;
+  }
+  const wasBuilt=rec.cell.built;
+  try{ ensureCell(rec); }catch(e){ bad('build threw: '+e.message); return r; }
+  const Y=CELL_POCKET.y, a=rec.w/2, b=rec.d/2, cc=rec.cellColliders||[];
+  const blocked=(x,z)=>cc.some(c=>colliderContains(c,x,z));
+  let tris=0; rec.cell.group.traverse(o=>{ if(o.isMesh){ const gm=o.geometry; tris+=(gm.index?gm.index.count:gm.attributes.position.count)/3; } });
+  r.tris=Math.round(tris); r.lamps=lights.filter(e=>e.home===rec).length; r.colliders=cc.length;
+  if(!tris)bad('no geometry'); if(!r.lamps)bad('no lamps');
+  if(Math.abs(surfaceAt(rec.insideX,rec.insideZ,Y)-Y)>.01)bad('no floor at the entry');
+  if(interiorRoomAt(rec.insideX,rec.insideZ)!==rec)bad('entry not recognised as the room');
+  if(blocked(rec.insideX,rec.insideZ))bad('entry blocked');
+  for(let k=1;k<=4;k++)if(blocked(rec.insideX,rec.insideZ-k*.25)){ bad('door lane blocked at '+(k*.25).toFixed(2)+' m'); break; }
+  for(const [x,z] of[[rec.cx,rec.cz-b-.2],[rec.cx,rec.cz+b+.2],[rec.cx-a-.2,rec.cz],[rec.cx+a+.2,rec.cz]])if(!blocked(x,z))bad('a wall lets you through');
+  // how much of the floor a body can stand on, and how much of that is reached from the door
+  const step=.2, nx=Math.floor(2*a/step), nz=Math.floor(2*b/step), free=new Uint8Array(nx*nz);
+  let freeN=0; for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){ const x=rec.cx-a+(i+.5)*step, z=rec.cz-b+(j+.5)*step; if(!blocked(x,z)){ free[i*nz+j]=1; freeN++; } }
+  const si=Math.min(nx-1,Math.max(0,Math.floor((rec.insideX-rec.cx+a)/step))), sj=Math.min(nz-1,Math.max(0,Math.floor((rec.insideZ-rec.cz+b)/step)));
+  let reached=0; if(free[si*nz+sj]){ const seen=new Uint8Array(nx*nz), q=[si*nz+sj]; seen[q[0]]=1;
+    while(q.length){ const c=q.pop(), i=Math.floor(c/nz), j=c%nz; reached++;
+      for(const [di,dj] of[[1,0],[-1,0],[0,1],[0,-1]]){ const ii=i+di, jj=j+dj; if(ii<0||jj<0||ii>=nx||jj>=nz)continue; const k=ii*nz+jj; if(free[k]&&!seen[k]){ seen[k]=1; q.push(k); } } } }
+  r.floorFree=+(freeN/(nx*nz)).toFixed(2); r.reached=freeN?+(reached/freeN).toFixed(2):0;
+  r.cramped=r.floorFree<.3;   // a measure, not a fault: the smallest rooms, furnished, leave little floor for a half-metre body
+  if(r.reached<.85)bad('part of the room cut off from the door');
+  const spots=rec.cell.spots||[];
+  if((rec.residents||[]).length>spots.length)bad('more residents than spots');
+  for(const s of spots)if(Math.abs(s[0]-rec.cx)>a+.05||Math.abs(s[1]-rec.cz)>b+.05)bad('a spot outside the room');
+  // enter and leave as the player does
+  const px=player.x, pz=player.z, py=player.y;
+  enterCell(rec); if(Math.abs(player.y-Y)>.01||interiorRoomAt(player.x,player.z)!==rec)bad('entering does not put you in the room');
+  leaveCell(rec); if(player.y>Y-100||Math.hypot(player.x-rec.outsideX,player.z-rec.outsideZ)>.01||Math.abs(player.y-surfaceAt(rec.outsideX,rec.outsideZ))>.01)bad('leaving does not put you on the doorstep');
+  player.x=px; player.z=pz; player.y=py;
+  if(!wasBuilt)cellRelease(rec);
+  return r;
 }
 // (r192) Who lives in a cell. r188 found a cell's household by its doorway:
 // a resident whose still-hours door, picked as a point on the nearest house's
@@ -74027,6 +74086,44 @@ function interiorFill(home,x,z){
 // terrace of homes does not repeat, and laid out to keep the line from the door
 // to the room clear — the geometry audit checks that point.
 const HOME_LANTERN={power:.42,range:5};
+// (r193) Where a home's table stands. The door sweep built every house cell and
+// found the table, at a third of the way to the bed wall, within a body's reach
+// of the door in the narrow ones: in 280 of them the player was set down inside
+// its collider, and in 300 more the walk in from the door ran into it. A walk-in
+// home keeps the old place, its door is not in the middle of its front; a cell's
+// table goes to the nearest place, turned lengthwise if it must be, that leaves
+// the lane in from the door clear for the player's half metre, keeps clear of
+// the bed, its chest, the hearth and the shelf, and stays inside the walls.
+// Local frame, before the flip: the door at x 0, z +b; the bed on -x.
+// The smallest cells, 4.6 m by 4.4, have no such place for a table with a stool
+// at each end; there it stands lengthwise against the front wall, beside the
+// door, with one stool at its inner end.
+const HOME_TABLE_WAYS=[
+  {turn:false,stools:[[.95,0],[-.95,0]],box:[0,0,1.2,.45],cost:0},
+  {turn:true,stools:[[0,.95],[0,-.95]],box:[0,0,.45,1.2],cost:.3},
+  {turn:true,stools:[[0,-.95]],box:[0,-.385,.45,.815],cost:.6},
+  {turn:true,stools:[[0,.95]],box:[0,.385,.45,.815],cost:.6}];
+function homeTable(home,a,b,bx,bz,hx,hz){
+  const tx0=-a*.35, tz0=b*.05, way0=HOME_TABLE_WAYS[0];
+  if(!home.laneFromDoor)return {tx:tx0,tz:tz0,turn:false,stools:way0.stools};
+  const boxes=[[bx,bz,.65,1.03],[hx,hz,.4,.75],[a-1.35,-b+.2,.65,.16]];
+  if(b>2.9)boxes.push([bx,bz+1.35,.45,.25]);
+  const reach=.75+CONFIG.playerRadius+.05, laneFrom=b-2.25;
+  const fits=(x,z,way)=>{
+    const [px,pz,hw,hd]=way.box, cx=x+px, cz=z+pz;        // the table with its stools
+    if(Math.abs(cx)>a-hw-.05||Math.abs(cz)>b-hd-.05)return false;
+    const dz=z<laneFrom?laneFrom-z:z>b?z-b:0; if(Math.hypot(x,dz)<reach)return false;
+    for(const [ox,oz,ow,od] of boxes)if(Math.abs(cx-ox)<hw+ow+.05&&Math.abs(cz-oz)<hd+od+.05)return false;
+    return true;
+  };
+  let best=null;
+  for(let x=-a;x<=a;x+=.05)for(let z=-b;z<=b;z+=.05)for(const way of HOME_TABLE_WAYS){
+    if(!fits(x,z,way))continue;
+    const cost=Math.hypot(x-tx0,z-tz0)+way.cost;
+    if(!best||cost<best.cost)best={tx:x,tz:z,turn:way.turn,stools:way.stools,cost};
+  }
+  return best||{tx:tx0,tz:tz0,turn:false,stools:way0.stools};
+}
 function furnishHome(home,at){
   const {w,d,ry}=home, T=HOME_WALL, a=w/2-T, b=d/2-T;
   // Which way round the room is laid out. This used terrainHash, so it moved
@@ -74056,17 +74153,17 @@ function furnishHome(home,at){
   home.lampEntry=lights[lights.length-1];
   interiorFill(home,home.x,home.z);
   // table and stools, on the bed side of the middle
-  const tx=-a*.35, tz=b*.05;
-  put(tx,tz,1.25,.08,.85,.78,'wood'); put(tx,tz,.18,.74,.18,.37,'wood');
-  { const [sx,sz]=at((tx-.95)*flip,tz); aCyl(.2,.23,.44,6,sx,.22,sz,'wood'); }
-  { const [sx,sz]=at((tx+.95)*flip,tz); aCyl(.2,.23,.44,6,sx,.22,sz,'wood'); }
+  const {tx,tz,turn,stools}=homeTable(home,a,b,bx,bz,hx,hz);
+  put(tx,tz,1.25,.08,.85,.78,'wood',turn?Math.PI/2:0); put(tx,tz,.18,.74,.18,.37,'wood');
+  for(const [ux,uz] of stools){ const [sx,sz]=at((tx+ux)*flip,tz+uz); aCyl(.2,.23,.44,6,sx,.22,sz,'wood'); }
+  const [ux,uz]=stools[0];
   { const [cx,cz]=at(tx*flip,tz); addCollider(cx,cz,.75); }
   // (r190) A lantern on the table, and its light. One lamp in the hearth left
   // the far half of every home in the dark: the bed, the door, the shelf. The
   // table stands on the bed side of the room, so its lantern lights the half
   // the hearth does not. Warm, low and short, inside the lantern's glass, and in
   // the light budget only while you are inside, as the hearth's lamp is.
-  { const [lx,lz]=at((tx+.25)*flip,tz-.1);
+  { const [lx,lz]=at((tx+(turn?.1:.25))*flip,tz-(turn?.25:.1));
     aBox(.2,.03,.2,lx,.875,lz,'dark',ry); aBox(.15,.2,.15,lx,.99,lz,'amber',ry); aBox(.2,.03,.2,lx,1.105,lz,'dark',ry); aBox(.04,.08,.04,lx,1.16,lz,'dark',ry);
     const lantern=lampLight(0xffb060,HOME_LANTERN.power,HOME_LANTERN.range); lantern.position.set(lx,1.0,lz); scene.add(lantern);
     lights.push({light:lantern,base:HOME_LANTERN.power,phase:terrainHash(Math.round(home.x*2)+5,Math.round(home.z*2))*6,home:null});
@@ -74084,7 +74181,7 @@ function furnishHome(home,at){
   // The bed runs along the room's depth with its pillow at the back wall, so a
   // sleeper lies feet toward the room, facing up: yawed with the house, then
   // tipped back about their own x axis.
-  { const [sx,sz]=at(bx*flip,bz+.92); home.spots=[spot(hx-1.1,hz,hx,hz,'tend',.1),spot(tx+.95,tz,tx,tz,'sit',-.08),[sx,sz,ry,'lie',.78]]; }
+  { const [sx,sz]=at(bx*flip,bz+.92); home.spots=[spot(hx-1.1,hz,hx,hz,'tend',.1),spot(tx+ux,tz+uz,tx,tz,'sit',-.08),[sx,sz,ry,'lie',.78]]; }
 }
 // ---------- walk-in shops ----------
 // A shop is the building. The room behind a shop's door is furnished as a shop:
@@ -80956,7 +81053,7 @@ setTimeout(()=>document.getElementById('gameTitle').classList.add('faded'),4600)
 setTimeout(()=>document.getElementById('hint').classList.add('faded'),10000);
 function emberDiagnostics(){
   const info=renderer.info,plan=CITY_PLAN.audit||auditCityPlan();
-return{revision:'r192',world:{innerBuilt,carts:CARTS.length,clutter:WORK_CLUTTER,lotYards:LOT_YARDS,roadEnds:ROAD_ENDS,lanternPrune:LANTERN_PRUNE,seed:WORLD_SEED,layoutVersion:WORLD_LAYOUT_VERSION,lighting,three:THREE.REVISION,lights:THREE.EMBERWATCH_LIGHTS||null,bloom:BLOOM.on,shaderWarmMs:Math.round(shaderWarmMs),shaderWarmPasses,loadTimes:loadTimes(),homes:interiorDoors.filter(door=>door.kind==='home').length},visualCanon:{version:VISUAL_CANON.version,sites:VISUAL_CANON.sites.length,authored:VISUAL_CANON.authored.length,captures:VISUAL_CANON.captures.length,meteors:VISUAL_CANON.meteors.length,rain:!!VISUAL_CANON.rain,rainLevel:+(VISUAL_CANON.rain?.level||0).toFixed(2),skyEvent:VISUAL_CANON.events.phase||'quiet',omen:+(VISUAL_CANON.omen?.level||0).toFixed(2),moonDir:[+MOON_DIR.x.toFixed(3),+MOON_DIR.y.toFixed(3),+MOON_DIR.z.toFixed(3)],mapStyleVersion:MAP_VISUAL_CANON_STYLE_VERSION,npcStyleVersion:NPC_VISUAL_CANON_STYLE_VERSION,referenceBuildVersion:REFERENCE_BUILD_MODE_VERSION,referencePlaces:VISUAL_CANON.authored.filter(entry=>entry.type==='reference-place').length,referenceRoles:villagers.filter(npc=>npc.referenceBuild).length,referenceRoleCounts:villagers.reduce((counts,npc)=>{if(npc.referenceBuild)counts[npc.referenceRole]=(counts[npc.referenceRole]||0)+1;return counts;},{}),npcStyleCounts:{...NPC_STYLE_COUNTS},npcActivePoses:villagers.reduce((counts,npc)=>{if(npc.visualCanonPose)counts[npc.visualCanonPose]=(counts[npc.visualCanonPose]||0)+1;return counts;},{})},player:{x:+player.x.toFixed(2),y:+player.y.toFixed(2),z:+player.z.toFixed(2),interior:activeInterior?.name||null,ward:lastWardName},city:{districts:plan.districts,parcels:plan.parcels,buildings:plan.buildings,anchors:plan.anchors,blockedAnchors:plan.blockedAnchors,roadOverlaps:plan.roadOverlaps,repairedAnchors:plan.repaired,sealedFacades:plan.sealed,wilderness:{features:outerBuilt.features.length,colliders:outerBuilt.colliders},shops:SHOPS.length,gateApproaches:auditGateApproaches(),roadObstructions:auditRoadObstructions(0)},interactions:{total:WORLD_INTERACTIONS.length,unreachable:WORLD_INTERACTIONS.filter(entry=>!worldInteractionReachable(entry)).map(entry=>entry.id)},runtime:{sceneChildren:scene.children.length,colliders:colliders.length,villagers:villagers.length,doors:interiorDoors.length,spells:spells.length,residentBatch:residentBatchInfo(),atmosphereParticles:cityAtmosphere?cityAtmosphere.particles.length+SMOKE.slots*SMOKE.per:0,contextLost:webglContextLost},renderer:{calls:info.render.calls,triangles:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,quality:{name:pxNames[pxi],scale:RS,antiAlias:'FXAA'}}};
+return{revision:'r193',world:{innerBuilt,carts:CARTS.length,clutter:WORK_CLUTTER,lotYards:LOT_YARDS,roadEnds:ROAD_ENDS,lanternPrune:LANTERN_PRUNE,seed:WORLD_SEED,layoutVersion:WORLD_LAYOUT_VERSION,lighting,three:THREE.REVISION,lights:THREE.EMBERWATCH_LIGHTS||null,bloom:BLOOM.on,shaderWarmMs:Math.round(shaderWarmMs),shaderWarmPasses,loadTimes:loadTimes(),homes:interiorDoors.filter(door=>door.kind==='home').length},visualCanon:{version:VISUAL_CANON.version,sites:VISUAL_CANON.sites.length,authored:VISUAL_CANON.authored.length,captures:VISUAL_CANON.captures.length,meteors:VISUAL_CANON.meteors.length,rain:!!VISUAL_CANON.rain,rainLevel:+(VISUAL_CANON.rain?.level||0).toFixed(2),skyEvent:VISUAL_CANON.events.phase||'quiet',omen:+(VISUAL_CANON.omen?.level||0).toFixed(2),moonDir:[+MOON_DIR.x.toFixed(3),+MOON_DIR.y.toFixed(3),+MOON_DIR.z.toFixed(3)],mapStyleVersion:MAP_VISUAL_CANON_STYLE_VERSION,npcStyleVersion:NPC_VISUAL_CANON_STYLE_VERSION,referenceBuildVersion:REFERENCE_BUILD_MODE_VERSION,referencePlaces:VISUAL_CANON.authored.filter(entry=>entry.type==='reference-place').length,referenceRoles:villagers.filter(npc=>npc.referenceBuild).length,referenceRoleCounts:villagers.reduce((counts,npc)=>{if(npc.referenceBuild)counts[npc.referenceRole]=(counts[npc.referenceRole]||0)+1;return counts;},{}),npcStyleCounts:{...NPC_STYLE_COUNTS},npcActivePoses:villagers.reduce((counts,npc)=>{if(npc.visualCanonPose)counts[npc.visualCanonPose]=(counts[npc.visualCanonPose]||0)+1;return counts;},{})},player:{x:+player.x.toFixed(2),y:+player.y.toFixed(2),z:+player.z.toFixed(2),interior:activeInterior?.name||null,ward:lastWardName},city:{districts:plan.districts,parcels:plan.parcels,buildings:plan.buildings,anchors:plan.anchors,blockedAnchors:plan.blockedAnchors,roadOverlaps:plan.roadOverlaps,repairedAnchors:plan.repaired,sealedFacades:plan.sealed,wilderness:{features:outerBuilt.features.length,colliders:outerBuilt.colliders},shops:SHOPS.length,gateApproaches:auditGateApproaches(),roadObstructions:auditRoadObstructions(0)},interactions:{total:WORLD_INTERACTIONS.length,unreachable:WORLD_INTERACTIONS.filter(entry=>!worldInteractionReachable(entry)).map(entry=>entry.id)},runtime:{sceneChildren:scene.children.length,colliders:colliders.length,villagers:villagers.length,doors:interiorDoors.length,spells:spells.length,residentBatch:residentBatchInfo(),atmosphereParticles:cityAtmosphere?cityAtmosphere.particles.length+SMOKE.slots*SMOKE.per:0,contextLost:webglContextLost},renderer:{calls:info.render.calls,triangles:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,quality:{name:pxNames[pxi],scale:RS,antiAlias:'FXAA'}}};
 }
 // Every resident exists by now — the authored ones, the ward generator, and the
 // outer quarters. Homes, work and ties are drawn once, here, over the finished
@@ -81191,7 +81288,7 @@ window.EMBER={kit:{fronts:CITY_FRONTS,lanterns:CITY_LANTERNS,lots:CITY_LOTS,shop
   // (r154) What a probe standing at x, z would touch, within reach of it.
   // (r176) the places' moods and the look, live: a probe tunes them and a
   // shot reads the result (tools/match-score.py scores it)
-  moods:PLACE_MOODS, cinematic:CINEMATIC_LOOK, cells:{doors:CELL_DOORS,built:CELL_BUILT,opened:CELLS_OPENED,households:CELL_HOUSEHOLDS,enter:enterCell,leave:leaveCell,knock:tryCell,household:cellHousehold,benches:BENCH_SEATS},
+  moods:PLACE_MOODS, cinematic:CINEMATIC_LOOK, cells:{doors:CELL_DOORS,built:CELL_BUILT,opened:CELLS_OPENED,households:CELL_HOUSEHOLDS,selfTest:doorSelfTest,enter:enterCell,leave:leaveCell,knock:tryCell,household:cellHousehold,benches:BENCH_SEATS},
   collidersAt:(x,z,reach=1)=>collidersNearPoint(x,z).filter(c=>Math.hypot(c.x-x,c.z-z)<c.r+reach).map(c=>({x:+c.x.toFixed(2),z:+c.z.toFixed(2),r:+c.r.toFixed(2),box:c.box?[+(c.hw*2).toFixed(2),+(c.hd*2).toFixed(2)]:null,wall:!!c.wall,blocks:colliderContains(c,x,z)})),
   forest:()=>({loaded:!!FOREST.mesh,trees:FOREST.spots?FOREST.spots.length:0,kinds:{...FOREST.kinds},visible:FOREST.visible,cut:Math.round(FOREST.cut),fireflies:{seated:FIREFLIES.fly.filter(f=>f.home).length,lit:FIREFLIES.lit,level:+FIREFLIES.level.toFixed(2)}}),
   overlayOpen:()=>anyOverlayOpen(),lampLight,lampPower,LAMP_REACH,bloom:BLOOM,obstructions:auditRoadObstructions,flow:residentFlowReport};
@@ -81326,7 +81423,7 @@ setTimeout(()=>{ if(!started){ document.getElementById('startBtn').style.display
 })();
 </script>
 
-<!-- Emberwatch — Emberfall — variant layer over base r192 -->
+<!-- Emberwatch — Emberfall — variant layer over base r193 -->
 <script>
 /* ==========================================================================
    EMBERWATCH — EMBERFALL                                      variant layer

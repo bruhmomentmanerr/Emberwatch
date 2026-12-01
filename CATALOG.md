@@ -12,10 +12,10 @@ in-game device panel has a stable secure origin with fetch/CORS support
 and desktop discovery/pairing prompts. Chrome can also use Web Bluetooth
 from a local HTML file on supported systems.
 
-Current sealed source: **1.92.0 / build r192 ("Somebody home")**,
+Current sealed source: **1.93.0 / build r193 ("Every door walked")**,
 2026-12-01. Archived, audited and runtime-checked. The release workflow
 publishes the tag, notes and HTML, then builds the Windows setup and portable
-executables (180 revisions, r04 to r192). r143 to r158 were
+executables (181 revisions, r04 to r193). r143 to r158 were
 never packaged; before r159 the latest packaged pair was 1.42.0 (r142). r121 was never packaged; r122
 carries it. 1.31.0 was never issued — r131 shipped without a version
 stamp, so the version skips from 1.30.0 to 1.32.0. **r136-r139 ("reference
@@ -33,12 +33,12 @@ guessed at.
     app/            The live Electron project — this is the thing you work in
       main.js         Electron main process. Registers a custom app:// scheme
                       (standard + secure + fetch/CORS) so Web Bluetooth and
-                      the strain-archive lookups work. BUILD_REVISION = 'r192'
+                      the strain-archive lookups work. BUILD_REVISION = 'r193'
       preload.js      Bridge for the Bluetooth device chooser
       renderer/
         index.html    THE GAME. About 8.2 MB. Byte-identical to
                       revisions/phase 5 - world depth (r70-)/
-                      emberwatch_3_r192-somebody-home.html
+                      emberwatch_3_r193-every-door-walked.html
       package.json    electron ^43.4.1, electron-builder ^26.15.3
       package-lock.json
       node_modules/   224 packages — DO NOT BACK UP, `npm install` rebuilds it
@@ -63,12 +63,12 @@ guessed at.
                       phase 4 - streets, crowds, inner city (r53-r69)  15 files
                       phase 5 - world depth (r70-)                       active
                       test plans/   EMBERWATCH_R51 and R52 test plans
-                    Phase 5 currently contains r70-r192, minus the revisions
+                    Phase 5 currently contains r70-r193, minus the revisions
                     that lived under an hour, were never played, and were folded
                     into their successor rather than left as links nobody can
                     reach (r87, r89-r92, r102), and r136-r139, which were never
                     archived (see above). The live build:
-                    emberwatch_3_r192-somebody-home.html
+                    emberwatch_3_r193-every-door-walked.html
 
     variants/       Six alternate editions built on the current base, each a complete
                     standalone HTML file. Not forks — each is the live build
@@ -1331,6 +1331,15 @@ guessed at.
                           the title, road obstructions 0). The runtime audit
                           and the captures were stopped unfinished, at the
                           owner's word to push.
+    Dec 1      r193       Every door walked. All 1,515 doors swept in the
+                          game by the rooms' own self-test; 611 house cells
+                          failed on r192 (280 set you down inside the table,
+                          the rest had furniture in the lane from the door).
+                          Tables placed off the lane, the anvil and the yard
+                          stool moved: 1,515 of 1,515 pass. Verified: the
+                          sweep, rooms walked and shot before and after,
+                          audits, unit tests, diagnostics against r192, boot
+                          time, variants 6/6, smoke.
     Dec 1      r192       Somebody home. Residents paired with the nearest
                           cell door within 25 m, up to the room's spots, as
                           the walk-in homes' are: 193 residents in 133 cells,
