@@ -2325,5 +2325,18 @@
   },
   "asset": "emberwatch-r191-heavy-furniture.html",
   "notes": "releases/notes/r191.md"
+ },
+ {
+  "tag": "r192",
+  "rev": 192,
+  "title": "somebody home",
+  "version": "1.92.0",
+  "date": "2026-12-01T16:00:00Z",
+  "phase": 5,
+  "source": {
+   "file": "revisions/phase 5 - world depth (r70-)/emberwatch_3_r192-somebody-home.html"
+  },
+  "asset": "emberwatch-r192-somebody-home.html",
+  "notes": "releases/notes/r192.md"
  }
 ]

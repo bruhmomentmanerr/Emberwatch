@@ -216,7 +216,7 @@
   </div>
 </div>
 <div id="puffPanel" role="dialog" aria-modal="true" aria-label="Puffco controls" aria-hidden="true">
-<div id="puffHead"><span>◈ Puffco — r191 Heavy furniture</span><span class="sp"></span><button id="puffClose" aria-label="Close Puffco controls">✕</button></div>
+<div id="puffHead"><span>◈ Puffco — r192 Somebody home</span><span class="sp"></span><button id="puffClose" aria-label="Close Puffco controls">✕</button></div>
   <div id="puffBody">
     <div id="puffStatus" class="pst">disconnected</div>
     <button class="pbtn primary" id="puffConnect">🔗 Connect device</button>
@@ -7967,7 +7967,7 @@ function cellBlocked(x,z){ const rec=activeInterior; if(!rec||rec.kind!=='cell'|
 // day. In the still hours it is barred: you knock, and if someone is home they
 // let you in, and if nobody is, nobody answers.
 function cellHousehold(rec){
-  return villagers.filter(n=>n.atHome===rec||(n.indoors&&!n.atHome&&!n.dwelling&&!n.benchSeat&&n.doorway&&Math.hypot(n.doorway[0]-rec.doorX,n.doorway[1]-rec.doorZ)<3));
+  return villagers.filter(n=>n.atHome===rec||(n.indoors&&!n.atHome&&!n.dwelling&&!n.benchSeat&&(n.cellHome===rec||(!n.cellHome&&n.doorway&&Math.hypot(n.doorway[0]-rec.doorX,n.doorway[1]-rec.doorZ)<3))));
 }
 function cellBarred(rec){ const w=currentWatch(); return !!(w&&w.id==='still'&&activeInterior!==rec); }
 function tryCell(rec){
@@ -7983,6 +7983,35 @@ function seatHousehold(rec,home){
     const g=npc.g; npc.homeOut=[g.position.x,g.position.y,g.position.z,g.rotation.y]; npc.homeRoute=npc.route;
     g.position.set(spot[0],spot[4],spot[1]); g.rotation.y=spot[2]; g.visible=true; npc.atHome=rec;
     poseAtHome(npc,spot[3]); });
+}
+// (r192) Who lives in a cell. r188 found a cell's household by its doorway:
+// a resident whose still-hours door, picked as a point on the nearest house's
+// wall facing their address, happened to fall within 3 m of a cell's door.
+// That found 33 people for 1,313 houses. The walk-in homes settled the same
+// problem in r114, and this is their rule: each cell takes the residents whose
+// address is nearest its door, within 25 m, nearest first, up to one a spot
+// in its room (three in a home or a smithy, two elsewhere). Their still-hours
+// doorway becomes the cell's own doorstep, so they walk to that door at night
+// and go in, and a knock finds them. Night workers keep the dark, named hosts
+// stay at their posts, and anyone with a walk-in home keeps it. Addresses do
+// not move; only where they sleep.
+const CELL_SPOTS={home:3,forges:3,granary:2,yards:2,shops:2};
+function assignCellHouseholds(){
+  for(const rec of CELL_DOORS)rec.residents=[];
+  const pairs=[];
+  for(const npc of villagers){
+    if(npc.dwelling||npc.cellHome||keepsTheDark(npc)||npc.activityAnchor||npc.shop||npc.wild||npc.referenceBuild||!Number.isFinite(npc.homeX))continue;
+    for(const rec of CELL_DOORS){ const d=Math.hypot(rec.outsideX-npc.homeX,rec.outsideZ-npc.homeZ); if(d<25)pairs.push([d,npc,rec]); }
+  }
+  pairs.sort((a,b)=>a[0]-b[0]);
+  let housed=0;
+  for(const [,npc,rec] of pairs){
+    if(npc.cellHome||rec.residents.length>=(CELL_SPOTS[rec.cell.trade||'home']||2))continue;
+    npc.cellHome=rec; rec.residents.push(npc); housed++;
+    npc.doorway=[rec.outsideX,rec.outsideZ];
+    if(npc.haunts)npc.haunts.still=[npc.doorway.slice(),navPlace(rec.outsideX,rec.outsideZ)];
+  }
+  return {housed,houses:CELL_DOORS.filter(r=>r.residents.length).length};
 }
 // The benches. When the still hours end, the ember watch begins: the one the
 // city spends visiting, kettles on. A resident who comes out of a door with
@@ -80927,13 +80956,14 @@ setTimeout(()=>document.getElementById('gameTitle').classList.add('faded'),4600)
 setTimeout(()=>document.getElementById('hint').classList.add('faded'),10000);
 function emberDiagnostics(){
   const info=renderer.info,plan=CITY_PLAN.audit||auditCityPlan();
-return{revision:'r191',world:{innerBuilt,carts:CARTS.length,clutter:WORK_CLUTTER,lotYards:LOT_YARDS,roadEnds:ROAD_ENDS,lanternPrune:LANTERN_PRUNE,seed:WORLD_SEED,layoutVersion:WORLD_LAYOUT_VERSION,lighting,three:THREE.REVISION,lights:THREE.EMBERWATCH_LIGHTS||null,bloom:BLOOM.on,shaderWarmMs:Math.round(shaderWarmMs),shaderWarmPasses,loadTimes:loadTimes(),homes:interiorDoors.filter(door=>door.kind==='home').length},visualCanon:{version:VISUAL_CANON.version,sites:VISUAL_CANON.sites.length,authored:VISUAL_CANON.authored.length,captures:VISUAL_CANON.captures.length,meteors:VISUAL_CANON.meteors.length,rain:!!VISUAL_CANON.rain,rainLevel:+(VISUAL_CANON.rain?.level||0).toFixed(2),skyEvent:VISUAL_CANON.events.phase||'quiet',omen:+(VISUAL_CANON.omen?.level||0).toFixed(2),moonDir:[+MOON_DIR.x.toFixed(3),+MOON_DIR.y.toFixed(3),+MOON_DIR.z.toFixed(3)],mapStyleVersion:MAP_VISUAL_CANON_STYLE_VERSION,npcStyleVersion:NPC_VISUAL_CANON_STYLE_VERSION,referenceBuildVersion:REFERENCE_BUILD_MODE_VERSION,referencePlaces:VISUAL_CANON.authored.filter(entry=>entry.type==='reference-place').length,referenceRoles:villagers.filter(npc=>npc.referenceBuild).length,referenceRoleCounts:villagers.reduce((counts,npc)=>{if(npc.referenceBuild)counts[npc.referenceRole]=(counts[npc.referenceRole]||0)+1;return counts;},{}),npcStyleCounts:{...NPC_STYLE_COUNTS},npcActivePoses:villagers.reduce((counts,npc)=>{if(npc.visualCanonPose)counts[npc.visualCanonPose]=(counts[npc.visualCanonPose]||0)+1;return counts;},{})},player:{x:+player.x.toFixed(2),y:+player.y.toFixed(2),z:+player.z.toFixed(2),interior:activeInterior?.name||null,ward:lastWardName},city:{districts:plan.districts,parcels:plan.parcels,buildings:plan.buildings,anchors:plan.anchors,blockedAnchors:plan.blockedAnchors,roadOverlaps:plan.roadOverlaps,repairedAnchors:plan.repaired,sealedFacades:plan.sealed,wilderness:{features:outerBuilt.features.length,colliders:outerBuilt.colliders},shops:SHOPS.length,gateApproaches:auditGateApproaches(),roadObstructions:auditRoadObstructions(0)},interactions:{total:WORLD_INTERACTIONS.length,unreachable:WORLD_INTERACTIONS.filter(entry=>!worldInteractionReachable(entry)).map(entry=>entry.id)},runtime:{sceneChildren:scene.children.length,colliders:colliders.length,villagers:villagers.length,doors:interiorDoors.length,spells:spells.length,residentBatch:residentBatchInfo(),atmosphereParticles:cityAtmosphere?cityAtmosphere.particles.length+SMOKE.slots*SMOKE.per:0,contextLost:webglContextLost},renderer:{calls:info.render.calls,triangles:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,quality:{name:pxNames[pxi],scale:RS,antiAlias:'FXAA'}}};
+return{revision:'r192',world:{innerBuilt,carts:CARTS.length,clutter:WORK_CLUTTER,lotYards:LOT_YARDS,roadEnds:ROAD_ENDS,lanternPrune:LANTERN_PRUNE,seed:WORLD_SEED,layoutVersion:WORLD_LAYOUT_VERSION,lighting,three:THREE.REVISION,lights:THREE.EMBERWATCH_LIGHTS||null,bloom:BLOOM.on,shaderWarmMs:Math.round(shaderWarmMs),shaderWarmPasses,loadTimes:loadTimes(),homes:interiorDoors.filter(door=>door.kind==='home').length},visualCanon:{version:VISUAL_CANON.version,sites:VISUAL_CANON.sites.length,authored:VISUAL_CANON.authored.length,captures:VISUAL_CANON.captures.length,meteors:VISUAL_CANON.meteors.length,rain:!!VISUAL_CANON.rain,rainLevel:+(VISUAL_CANON.rain?.level||0).toFixed(2),skyEvent:VISUAL_CANON.events.phase||'quiet',omen:+(VISUAL_CANON.omen?.level||0).toFixed(2),moonDir:[+MOON_DIR.x.toFixed(3),+MOON_DIR.y.toFixed(3),+MOON_DIR.z.toFixed(3)],mapStyleVersion:MAP_VISUAL_CANON_STYLE_VERSION,npcStyleVersion:NPC_VISUAL_CANON_STYLE_VERSION,referenceBuildVersion:REFERENCE_BUILD_MODE_VERSION,referencePlaces:VISUAL_CANON.authored.filter(entry=>entry.type==='reference-place').length,referenceRoles:villagers.filter(npc=>npc.referenceBuild).length,referenceRoleCounts:villagers.reduce((counts,npc)=>{if(npc.referenceBuild)counts[npc.referenceRole]=(counts[npc.referenceRole]||0)+1;return counts;},{}),npcStyleCounts:{...NPC_STYLE_COUNTS},npcActivePoses:villagers.reduce((counts,npc)=>{if(npc.visualCanonPose)counts[npc.visualCanonPose]=(counts[npc.visualCanonPose]||0)+1;return counts;},{})},player:{x:+player.x.toFixed(2),y:+player.y.toFixed(2),z:+player.z.toFixed(2),interior:activeInterior?.name||null,ward:lastWardName},city:{districts:plan.districts,parcels:plan.parcels,buildings:plan.buildings,anchors:plan.anchors,blockedAnchors:plan.blockedAnchors,roadOverlaps:plan.roadOverlaps,repairedAnchors:plan.repaired,sealedFacades:plan.sealed,wilderness:{features:outerBuilt.features.length,colliders:outerBuilt.colliders},shops:SHOPS.length,gateApproaches:auditGateApproaches(),roadObstructions:auditRoadObstructions(0)},interactions:{total:WORLD_INTERACTIONS.length,unreachable:WORLD_INTERACTIONS.filter(entry=>!worldInteractionReachable(entry)).map(entry=>entry.id)},runtime:{sceneChildren:scene.children.length,colliders:colliders.length,villagers:villagers.length,doors:interiorDoors.length,spells:spells.length,residentBatch:residentBatchInfo(),atmosphereParticles:cityAtmosphere?cityAtmosphere.particles.length+SMOKE.slots*SMOKE.per:0,contextLost:webglContextLost},renderer:{calls:info.render.calls,triangles:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,quality:{name:pxNames[pxi],scale:RS,antiAlias:'FXAA'}}};
 }
 // Every resident exists by now — the authored ones, the ward generator, and the
 // outer quarters. Homes, work and ties are drawn once, here, over the finished
 // population.
 LMSG.textContent='settling the wards…'; useWorldStream('lives'); assignLives();
 CITY_PLAN.homesShutLate=activateHomes();
+const CELL_HOUSEHOLDS=assignCellHouseholds();     // (r192) after the walk-in homes have taken theirs
 const CARTS=assignCarts();
 // A shared point cloud carries pipe smoke for the residents who have one. It
 // is one soft, animated draw rather than a sprite per person, and follows the
@@ -81161,7 +81191,7 @@ window.EMBER={kit:{fronts:CITY_FRONTS,lanterns:CITY_LANTERNS,lots:CITY_LOTS,shop
   // (r154) What a probe standing at x, z would touch, within reach of it.
   // (r176) the places' moods and the look, live: a probe tunes them and a
   // shot reads the result (tools/match-score.py scores it)
-  moods:PLACE_MOODS, cinematic:CINEMATIC_LOOK, cells:{doors:CELL_DOORS,built:CELL_BUILT,opened:CELLS_OPENED,enter:enterCell,leave:leaveCell,knock:tryCell,household:cellHousehold,benches:BENCH_SEATS},
+  moods:PLACE_MOODS, cinematic:CINEMATIC_LOOK, cells:{doors:CELL_DOORS,built:CELL_BUILT,opened:CELLS_OPENED,households:CELL_HOUSEHOLDS,enter:enterCell,leave:leaveCell,knock:tryCell,household:cellHousehold,benches:BENCH_SEATS},
   collidersAt:(x,z,reach=1)=>collidersNearPoint(x,z).filter(c=>Math.hypot(c.x-x,c.z-z)<c.r+reach).map(c=>({x:+c.x.toFixed(2),z:+c.z.toFixed(2),r:+c.r.toFixed(2),box:c.box?[+(c.hw*2).toFixed(2),+(c.hd*2).toFixed(2)]:null,wall:!!c.wall,blocks:colliderContains(c,x,z)})),
   forest:()=>({loaded:!!FOREST.mesh,trees:FOREST.spots?FOREST.spots.length:0,kinds:{...FOREST.kinds},visible:FOREST.visible,cut:Math.round(FOREST.cut),fireflies:{seated:FIREFLIES.fly.filter(f=>f.home).length,lit:FIREFLIES.lit,level:+FIREFLIES.level.toFixed(2)}}),
   overlayOpen:()=>anyOverlayOpen(),lampLight,lampPower,LAMP_REACH,bloom:BLOOM,obstructions:auditRoadObstructions,flow:residentFlowReport};
@@ -81296,7 +81326,7 @@ setTimeout(()=>{ if(!started){ document.getElementById('startBtn').style.display
 })();
 </script>
 
-<!-- Emberwatch — The Long Night — variant layer over base r191 -->
+<!-- Emberwatch — The Long Night — variant layer over base r192 -->
 <script>
 /* ==========================================================================
    EMBERWATCH — THE LONG NIGHT                                 variant layer
