@@ -2357,12 +2357,25 @@
   "rev": 194,
   "title": "a family behind every door",
   "version": "1.94.0",
-  "date": "2026-12-11T16:00:00Z",
+  "date": "2026-12-11T13:40:00Z",
   "phase": 5,
   "source": {
    "file": "revisions/phase 5 - world depth (r70-)/emberwatch_3_r194-a-family-behind-every-door.html"
   },
   "asset": "emberwatch-r194-a-family-behind-every-door.html",
   "notes": "releases/notes/r194.md"
+ },
+ {
+  "tag": "r195",
+  "rev": 195,
+  "title": "feet on the ground",
+  "version": "1.95.0",
+  "date": "2026-12-11T18:20:00Z",
+  "phase": 5,
+  "source": {
+   "file": "revisions/phase 5 - world depth (r70-)/emberwatch_3_r195-feet-on-the-ground.html"
+  },
+  "asset": "emberwatch-r195-feet-on-the-ground.html",
+  "notes": "releases/notes/r195.md"
  }
 ]

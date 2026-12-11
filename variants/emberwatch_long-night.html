@@ -216,7 +216,7 @@
   </div>
 </div>
 <div id="puffPanel" role="dialog" aria-modal="true" aria-label="Puffco controls" aria-hidden="true">
-<div id="puffHead"><span>◈ Puffco — r194 A family behind every door</span><span class="sp"></span><button id="puffClose" aria-label="Close Puffco controls">✕</button></div>
+<div id="puffHead"><span>◈ Puffco — r195 Feet on the ground</span><span class="sp"></span><button id="puffClose" aria-label="Close Puffco controls">✕</button></div>
   <div id="puffBody">
     <div id="puffStatus" class="pst">disconnected</div>
     <button class="pbtn primary" id="puffConnect">🔗 Connect device</button>
@@ -78965,6 +78965,65 @@ function updateMeetings(dt){
     }
   }
 }
+// (r195) How a resident moves, after the owner on r193: "fluid like a ps2 game".
+// Measured on r194 with probe-gait: the planted foot slid as far as the body
+// moved (median 0.98 of it), because the legs swung at a fixed rate whatever
+// the speed; the limbs jumped 0.2 rad or more in one frame 35 times in a
+// thousand, at every start and stop, because walking and standing ran on two
+// different clocks; and the body snapped to each new heading. Now:
+// - the step cycle, gaitPh, advances with the distance walked, one step per
+//   stride's length; the leg on the ground goes back at a steady rate, the
+//   body's, so the planted foot keeps pace with the ground under it, and the
+//   other swings through on a curve that leaves and meets that rate, so there
+//   is no corner at either end of a step; the knee bends only in the swing;
+// - walking and standing are one motion weighted by walkEase, which eases up
+//   as a resident sets off and down as they stop, and the pace itself eases
+//   in, slows into a sharp turn and slows to a stop at the end of a walk;
+// - the body turns toward wherever it is told to face at a turning rate, so
+//   corners are taken in an arc, and a turn to face you is a turn, not a cut;
+// - walking, the body rises over the planted leg twice a stride, rolls a
+//   little onto it and leans into the walk; standing, it shifts its weight
+//   from foot to foot, and the head follows you when you are near and in front.
+const NPC_STRIDE_GAIN=1.3;
+// Steps a second at most. Residents walked at about 2.6 m/s whatever their
+// legs, a jog, and the feet slid to hide it; with the feet on the ground a
+// gnome at that pace took nearly six steps a second. Now the pace is what
+// their stride gives at a brisk walk: a tall resident walks a little slower
+// than before, a short one about half as fast. Only where their feet can be
+// seen: a resident far off, a few pixels tall, keeps the old pace, so the
+// city's rounds and the walk home at night take as long as they did: the
+// farthest round is 380 m from its door, which a gnome at the near pace would
+// take three watches to walk. The pace eases between the two.
+const NPC_STEPS_MAX=2.8;
+function npcAngle(a,b){ return Math.atan2(Math.sin(b-a),Math.cos(b-a)); }
+// One leg through a stride, 2 pi of gaitPh: how far forward it is, -1 to 1,
+// and how far its knee is bent in the swing, 0 to 1. On the ground for a little
+// over half the stride (NPC_STANCE), going back at one rate; then a swing,
+// a cubic that leaves and meets the ground's rate, so it reaches a little past
+// either end, as a foot does before it is set down. The other leg is the same,
+// half a stride on.
+const NPC_STANCE=1.1*Math.PI;
+function npcLegWave(ph){
+  const T=2*Math.PI; let p=ph%T; if(p<0)p+=T;
+  if(p<NPC_STANCE)return [1-2*p/NPC_STANCE,0];
+  const u=(p-NPC_STANCE)/(T-NPC_STANCE), m=-2*(T-NPC_STANCE)/NPC_STANCE, u2=u*u, u3=u2*u;
+  return [-(2*u3-3*u2+1)+(u3-2*u2+u)*m+(-2*u3+3*u2)+(u3-u2)*m, Math.sin(Math.PI*u)];
+}
+// How far one step carries a resident, in world metres: what the foot on the
+// ground travels under the hip, twice the hip height by the sine of the leg's
+// swing either side, over the share of the stride it is on the ground.
+function npcStepLength(npc){
+  if(npc.stepLen)return npc.stepLen;
+  const amp=([.58,.52,.47,.36,.43][npc.species]||.52)*([.66,.72,.86,.52,.64][npc.species]||.72)*(npc.kitStride||1)*NPC_STRIDE_GAIN;
+  return npc.stepLen=Math.max(.25,2*(npc.kitHip||.9)*npc.g.scale.y*Math.sin(amp)*Math.PI/NPC_STANCE);
+}
+// The pace: eased in from a standstill, slower into a sharp turn, slower over
+// the last metre of a walk.
+function npcPace(npc,dx,dz,dist){
+  const ease=npc.walkEase||0, off=npc.yawShown===undefined?0:Math.abs(npcAngle(npc.yawShown,Math.atan2(dx,dz)));
+  const turn=Math.max(.4,Math.cos(Math.min(off,1.3))), last=npc.path&&npc.pathIndex===npc.path.length-1&&!(npc.legs?.length>1);
+  return (.3+.7*ease)*turn*(last?Math.max(.45,Math.min(1,dist/1.1)):1);
+}
 function updateVillagers(t,dt){ const villagersStarted=performance.now(); FRAME_COST.anchor=0; let closest=null,best=16; navServiceQueue(); rebuildNpcGrid();
   const watchStarted=performance.now(); applyWatch(t,dt);
   const shelterStarted=performance.now(); FRAME_COST.watch=shelterStarted-watchStarted; updateShelter();
@@ -78972,7 +79031,7 @@ function updateVillagers(t,dt){ const villagersStarted=performance.now(); FRAME_
   const walkStarted=performance.now(); FRAME_COST.meetings=walkStarted-meetingsStarted; anchorsThisFrame=0;
   for(const npc of villagers){
     // Someone at home can be spoken to by whoever is in the room with them.
-    if(npc.indoors){ if((npc.atHome&&activeInterior===npc.atHome)||(npc.benchSeat&&!activeInterior)){ const dx=player.x-npc.g.position.x,dz=player.z-npc.g.position.z,d=dx*dx+dz*dz; if(d<best){best=d;closest=npc;} } continue; }
+    if(npc.indoors){ npc.yawShown=undefined; if((npc.atHome&&activeInterior===npc.atHome)||(npc.benchSeat&&!activeInterior)){ const dx=player.x-npc.g.position.x,dz=player.z-npc.g.position.z,d=dx*dx+dz*dz; if(d<best){best=d;closest=npc;} } continue; }
     // Buried: standing inside solid geometry with no way out of it.
     // The shove further down is the only escape a stalled resident has, and it
     // pushes away from other *bodies* — so someone stuck on their own waits
@@ -79043,7 +79102,9 @@ function updateVillagers(t,dt){ const villagersStarted=performance.now(); FRAME_
             npc.pauseLeft=((npc.phase*13)%1)<.34?1.2+((npc.phase*11)%2.2):0;
             navRequest(npc); } } }
         else{
-          const step=Math.min(npc.walkSpeed*38*dt,dist),nx=npc.lastX+dx/dist*step,nz=npc.lastZ+dz/dist*step;
+          const paceCap=npc.isFar?npc.walkSpeed*38:Math.min(npc.walkSpeed*38,NPC_STEPS_MAX*npcStepLength(npc));
+          npc.paceMax=npc.paceMax===undefined?paceCap:npc.paceMax+(paceCap-npc.paceMax)*Math.min(1,dt*1.5);
+          const step=Math.min(npc.paceMax*dt*npcPace(npc,dx,dz,dist),dist),nx=npc.lastX+dx/dist*step,nz=npc.lastZ+dz/dist*step;
           if(npcObstructed(npc,nx,nz)){
             // Yielding alone is a trap: once residents are packed, every step
             // any of them tries is blocked by a neighbour, so they re-pause
@@ -79088,7 +79149,17 @@ function updateVillagers(t,dt){ const villagersStarted=performance.now(); FRAME_
     const cadence=[6.45,5.6,5.05,4.25,4.72][npc.species]||5.6,
       gaitAmp=[.58,.52,.47,.36,.43][npc.species]||.52,
       idleAmp=[.105,.08,.05,.035,.12][npc.species]||.08,
-      gait=Math.sin(t*(movingNpc?cadence:1.35)+npc.phase)*(movingNpc?gaitAmp:idleAmp),parts=npc.parts;
+      parts=npc.parts;
+    // (r195) The step cycle runs on distance walked; walking and standing blend.
+    // (a resident far off, a few pixels tall, is spared all of this and the turn)
+    // The rate is smoothed over a few frames: the body's own step is uneven, cut
+    // short at each point of a path and eased into a turn, and legs that kept
+    // exact pace with it stuttered with it.
+    if(!npc.isFar){ const moved=Math.hypot(x-npc.lastX,z-npc.lastZ); if(moved<1.5){ npc.gaitRate=(npc.gaitRate||0)+(moved-(npc.gaitRate||0))*Math.min(1,dt*10); npc.gaitPh=(npc.gaitPh??npc.phase)+npc.gaitRate*Math.PI/npcStepLength(npc); } }
+    npc.walkEase=Math.max(0,Math.min(1,(npc.walkEase||0)+(movingNpc?dt*2.6:-dt*3.6)));
+    const walkW=npc.walkEase*npc.walkEase*(3-2*npc.walkEase), standW=1-walkW, ph=npc.gaitPh??npc.phase;
+    // the arms keep the old swing: a longer stride does not want a wider arm
+    const gait=Math.cos(ph)*gaitAmp*.9*walkW+Math.sin(t*1.35+npc.phase)*idleAmp*.6*standW;
     if(parts&&!npc.isFar&&!npc.stay){
       const armLean=[1.08,1,.78,.72,.92][npc.species]||1,legLean=[.66,.72,.86,.52,.64][npc.species]||.72;
       // A carried object should not pendulum back through the carrier's torso.
@@ -79097,18 +79168,25 @@ function updateVillagers(t,dt){ const villagersStarted=performance.now(); FRAME_
       else {const leftSwing=npc.held?.left ? .32 : 1,rightSwing=npc.held?.right ? .32 : 1;parts.leftArm.rotation.x=gait*armLean*leftSwing;parts.rightArm.rotation.x=-gait*.86*armLean*rightSwing;}
       // (r174) At rest the arms hang a touch out from the body, never glued
       // straight down the seam: the perfectly cylindrical hang was the toy read.
-      const restOut=(movingNpc||npc.cart)?0:.08;
+      const restOut=npc.cart?0:.08*standW;
       parts.leftArm.rotation.z=-restOut; parts.rightArm.rotation.z=restOut;
       // (r170) Someone in a long skirt or coat takes shorter steps (kitStride:
       // 0.4 in a robe to the ankle, 1 in trousers), and the skirt is fitted
       // to that stride, so the legs no longer come through the cloth.
       const stride=npc.kitStride||1;
-      parts.leftLeg.rotation.x=-gait*legLean*stride;parts.rightLeg.rotation.x=gait*legLean*stride;
+      const legAmp=gaitAmp*NPC_STRIDE_GAIN*walkW*legLean*stride, wl=npcLegWave(ph), wr=npcLegWave(ph+Math.PI);
+      parts.leftLeg.rotation.x=-wl[0]*legAmp;parts.rightLeg.rotation.x=-wr[0]*legAmp;
       // (r159) A knee bends while its leg swings forward and straightens to take
       // the weight: the swing is the gait's own derivative, so it peaks as the
       // foot passes under the body.
-      if(parts.leftKnee){const swing=movingNpc?Math.cos(t*cadence+npc.phase)*gaitAmp*legLean*2*stride:0;parts.leftKnee.rotation.x=.05+Math.max(0,swing);parts.rightKnee.rotation.x=.05+Math.max(0,-swing);}
-      parts.headPivot.rotation.y=npc.talking?Math.sin(t*1.6+npc.phase)*.12:Math.sin(t*.7+npc.phase)*.09;
+      // standing, the weight goes from one foot to the other: that knee eases
+      if(parts.leftKnee){const bend=gaitAmp*legLean*2.2*stride*walkW, shift=.5+.5*Math.sin(t*.42+npc.phase*2);parts.leftKnee.rotation.x=.05+wl[1]*bend+standW*.13*shift;parts.rightKnee.rotation.x=.05+wr[1]*bend+standW*.13*(1-shift);}
+      // the head follows you when you are near and somewhere in front
+      { let look=npc.talking?Math.sin(t*1.6+npc.phase)*.12:Math.sin(t*.7+npc.phase)*.09+Math.sin(t*.23+npc.phase*3)*.18*standW;
+        const px=player.x-x, pz=player.z-z;
+        if(!npc.talking&&px*px+pz*pz<30){ const rel=npcAngle(npc.yawShown??npc.g.rotation.y,Math.atan2(px,pz)); if(Math.abs(rel)<1.75)look=Math.max(-1,Math.min(1,rel)); }
+        npc.headYaw=(npc.headYaw||0)+(look-(npc.headYaw||0))*Math.min(1,dt*5);
+        parts.headPivot.rotation.y=npc.headYaw; }
       parts.headPivot.rotation.z=(npc.species===4?Math.sin(t*1.18+npc.phase)*.065:npc.species===0?Math.sin(t*1.35+npc.phase)*.035:0);
       applyReferenceBuildNpcPose(npc,t,movingNpc);
     }
@@ -79141,7 +79219,15 @@ function updateVillagers(t,dt){ const villagersStarted=performance.now(); FRAME_
     // A role bound to a place may stand on something built — the wizard's
     // shelf over the falls, a landing — so it stands on the surface, not the
     // ground under it. Everyone else walks the terrain, which is cheaper.
-    npc.g.position.set(x,(x*x+z*z>WILD_GROUND_R2?(npc.referenceBuild||npc.wild?surfaceAt(x,z):terrainAt(x,z)):0)+sway*speciesBob-(npc.isFar?0:(npc.poseDrop||0)),z); npc.lastX=x;npc.lastZ=z;
+    const stepBob=walkW*.022*(npc.kitHip||.9)*npc.g.scale.y*(1+Math.cos(2*ph-NPC_STANCE));
+    npc.g.position.set(x,(x*x+z*z>WILD_GROUND_R2?(npc.referenceBuild||npc.wild?surfaceAt(x,z):terrainAt(x,z)):0)+sway*speciesBob*standW+stepBob-(npc.isFar?0:(npc.poseDrop||0)),z); npc.lastX=x;npc.lastZ=z;
+    // the lean and the roll go into the one write of the turn below: each write
+    // to a rotation recomputes the figure's quaternion
+    // a role held in a pose of its own keeps its rotation; anyone else stood still
+    // by their place stands upright, not frozen in the lean of their last step
+    let leanX=npc.referenceBuild?null:0, rollZ=0;
+    if(!npc.isFar&&!npc.referenceBuild&&!npc.stay&&!npc.sessionAnchor){ if(npc.g.rotation.order!=='YXZ')npc.g.rotation.order='YXZ';
+      leanX=walkW*.07; rollZ=walkW*Math.cos(ph-NPC_STANCE/2)*.035+standW*Math.sin(t*.42+npc.phase*2-1.57)*.016; }
     if(npc.cart)carryCart(npc,dt);
     if(npc.meetingWith&&!movingNpc){
       const mx=npc.meetingWith.g.position.x-x, mz=npc.meetingWith.g.position.z-z;
@@ -79161,6 +79247,16 @@ function updateVillagers(t,dt){ const villagersStarted=performance.now(); FRAME_
         if(Math.abs(rel)<1.9)npc.parts.headPivot.rotation.y=Math.max(-1,Math.min(1,rel)); }
       else npc.g.rotation.y=Math.atan2(dx,dz);
     }
+    // (r195) The heading set above, or from outside since the last frame, is
+    // where the resident is to face: whatever wrote it left it unlike what was
+    // drawn, and a resident nobody turned keeps the target they had. What is
+    // drawn turns toward it, quickly for a small change and at most a turning
+    // rate for a large one, so a corner is an arc.
+    if(npc.isFar){ npc.yawShown=undefined; if(leanX!==null&&(npc.g.rotation.x||npc.g.rotation.z))npc.g.rotation.set(0,npc.g.rotation.y,0); }
+    else { const cur=npc.g.rotation.y; if(npc.yawShown===undefined||cur!==npc.yawShown)npc.yawTarget=cur; const want=npc.yawTarget;
+      if(npc.yawShown===undefined)npc.yawShown=want;
+      else { const diff=npcAngle(npc.yawShown,want), cap=dt*(movingNpc?5:3.5); npc.yawShown+=Math.max(-cap,Math.min(cap,diff*Math.min(1,dt*10))); }
+      if(leanX===null)npc.g.rotation.y=npc.yawShown; else npc.g.rotation.set(leanX,npc.yawShown,rollZ); }
     if(d<best){best=d;closest=npc;} }
   residentSmoke?.update(t);
   let door=null,doorDistance=25;
@@ -81128,7 +81224,7 @@ setTimeout(()=>document.getElementById('gameTitle').classList.add('faded'),4600)
 setTimeout(()=>document.getElementById('hint').classList.add('faded'),10000);
 function emberDiagnostics(){
   const info=renderer.info,plan=CITY_PLAN.audit||auditCityPlan();
-return{revision:'r194',world:{innerBuilt,carts:CARTS.length,clutter:WORK_CLUTTER,lotYards:LOT_YARDS,roadEnds:ROAD_ENDS,lanternPrune:LANTERN_PRUNE,seed:WORLD_SEED,layoutVersion:WORLD_LAYOUT_VERSION,lighting,three:THREE.REVISION,lights:THREE.EMBERWATCH_LIGHTS||null,bloom:BLOOM.on,shaderWarmMs:Math.round(shaderWarmMs),shaderWarmPasses,loadTimes:loadTimes(),homes:interiorDoors.filter(door=>door.kind==='home').length},visualCanon:{version:VISUAL_CANON.version,sites:VISUAL_CANON.sites.length,authored:VISUAL_CANON.authored.length,captures:VISUAL_CANON.captures.length,meteors:VISUAL_CANON.meteors.length,rain:!!VISUAL_CANON.rain,rainLevel:+(VISUAL_CANON.rain?.level||0).toFixed(2),skyEvent:VISUAL_CANON.events.phase||'quiet',omen:+(VISUAL_CANON.omen?.level||0).toFixed(2),moonDir:[+MOON_DIR.x.toFixed(3),+MOON_DIR.y.toFixed(3),+MOON_DIR.z.toFixed(3)],mapStyleVersion:MAP_VISUAL_CANON_STYLE_VERSION,npcStyleVersion:NPC_VISUAL_CANON_STYLE_VERSION,referenceBuildVersion:REFERENCE_BUILD_MODE_VERSION,referencePlaces:VISUAL_CANON.authored.filter(entry=>entry.type==='reference-place').length,referenceRoles:villagers.filter(npc=>npc.referenceBuild).length,referenceRoleCounts:villagers.reduce((counts,npc)=>{if(npc.referenceBuild)counts[npc.referenceRole]=(counts[npc.referenceRole]||0)+1;return counts;},{}),npcStyleCounts:{...NPC_STYLE_COUNTS},npcActivePoses:villagers.reduce((counts,npc)=>{if(npc.visualCanonPose)counts[npc.visualCanonPose]=(counts[npc.visualCanonPose]||0)+1;return counts;},{})},player:{x:+player.x.toFixed(2),y:+player.y.toFixed(2),z:+player.z.toFixed(2),interior:activeInterior?.name||null,ward:lastWardName},city:{districts:plan.districts,parcels:plan.parcels,buildings:plan.buildings,anchors:plan.anchors,blockedAnchors:plan.blockedAnchors,roadOverlaps:plan.roadOverlaps,repairedAnchors:plan.repaired,sealedFacades:plan.sealed,wilderness:{features:outerBuilt.features.length,colliders:outerBuilt.colliders},shops:SHOPS.length,gateApproaches:auditGateApproaches(),roadObstructions:auditRoadObstructions(0)},interactions:{total:WORLD_INTERACTIONS.length,unreachable:WORLD_INTERACTIONS.filter(entry=>!worldInteractionReachable(entry)).map(entry=>entry.id)},runtime:{sceneChildren:scene.children.length,colliders:colliders.length,villagers:villagers.length,doors:interiorDoors.length,spells:spells.length,residentBatch:residentBatchInfo(),atmosphereParticles:cityAtmosphere?cityAtmosphere.particles.length+SMOKE.slots*SMOKE.per:0,contextLost:webglContextLost},renderer:{calls:info.render.calls,triangles:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,quality:{name:pxNames[pxi],scale:RS,antiAlias:'FXAA'}}};
+return{revision:'r195',world:{innerBuilt,carts:CARTS.length,clutter:WORK_CLUTTER,lotYards:LOT_YARDS,roadEnds:ROAD_ENDS,lanternPrune:LANTERN_PRUNE,seed:WORLD_SEED,layoutVersion:WORLD_LAYOUT_VERSION,lighting,three:THREE.REVISION,lights:THREE.EMBERWATCH_LIGHTS||null,bloom:BLOOM.on,shaderWarmMs:Math.round(shaderWarmMs),shaderWarmPasses,loadTimes:loadTimes(),homes:interiorDoors.filter(door=>door.kind==='home').length},visualCanon:{version:VISUAL_CANON.version,sites:VISUAL_CANON.sites.length,authored:VISUAL_CANON.authored.length,captures:VISUAL_CANON.captures.length,meteors:VISUAL_CANON.meteors.length,rain:!!VISUAL_CANON.rain,rainLevel:+(VISUAL_CANON.rain?.level||0).toFixed(2),skyEvent:VISUAL_CANON.events.phase||'quiet',omen:+(VISUAL_CANON.omen?.level||0).toFixed(2),moonDir:[+MOON_DIR.x.toFixed(3),+MOON_DIR.y.toFixed(3),+MOON_DIR.z.toFixed(3)],mapStyleVersion:MAP_VISUAL_CANON_STYLE_VERSION,npcStyleVersion:NPC_VISUAL_CANON_STYLE_VERSION,referenceBuildVersion:REFERENCE_BUILD_MODE_VERSION,referencePlaces:VISUAL_CANON.authored.filter(entry=>entry.type==='reference-place').length,referenceRoles:villagers.filter(npc=>npc.referenceBuild).length,referenceRoleCounts:villagers.reduce((counts,npc)=>{if(npc.referenceBuild)counts[npc.referenceRole]=(counts[npc.referenceRole]||0)+1;return counts;},{}),npcStyleCounts:{...NPC_STYLE_COUNTS},npcActivePoses:villagers.reduce((counts,npc)=>{if(npc.visualCanonPose)counts[npc.visualCanonPose]=(counts[npc.visualCanonPose]||0)+1;return counts;},{})},player:{x:+player.x.toFixed(2),y:+player.y.toFixed(2),z:+player.z.toFixed(2),interior:activeInterior?.name||null,ward:lastWardName},city:{districts:plan.districts,parcels:plan.parcels,buildings:plan.buildings,anchors:plan.anchors,blockedAnchors:plan.blockedAnchors,roadOverlaps:plan.roadOverlaps,repairedAnchors:plan.repaired,sealedFacades:plan.sealed,wilderness:{features:outerBuilt.features.length,colliders:outerBuilt.colliders},shops:SHOPS.length,gateApproaches:auditGateApproaches(),roadObstructions:auditRoadObstructions(0)},interactions:{total:WORLD_INTERACTIONS.length,unreachable:WORLD_INTERACTIONS.filter(entry=>!worldInteractionReachable(entry)).map(entry=>entry.id)},runtime:{sceneChildren:scene.children.length,colliders:colliders.length,villagers:villagers.length,doors:interiorDoors.length,spells:spells.length,residentBatch:residentBatchInfo(),atmosphereParticles:cityAtmosphere?cityAtmosphere.particles.length+SMOKE.slots*SMOKE.per:0,contextLost:webglContextLost},renderer:{calls:info.render.calls,triangles:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,quality:{name:pxNames[pxi],scale:RS,antiAlias:'FXAA'}}};
 }
 // Every resident exists by now — the authored ones, the ward generator, and the
 // outer quarters. Homes, work and ties are drawn once, here, over the finished
@@ -81498,7 +81594,7 @@ setTimeout(()=>{ if(!started){ document.getElementById('startBtn').style.display
 })();
 </script>
 
-<!-- Emberwatch — The Long Night — variant layer over base r194 -->
+<!-- Emberwatch — The Long Night — variant layer over base r195 -->
 <script>
 /* ==========================================================================
    EMBERWATCH — THE LONG NIGHT                                 variant layer

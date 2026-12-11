@@ -12,10 +12,10 @@ in-game device panel has a stable secure origin with fetch/CORS support
 and desktop discovery/pairing prompts. Chrome can also use Web Bluetooth
 from a local HTML file on supported systems.
 
-Current sealed source: **1.94.0 / build r194 ("A family behind every door")**,
+Current sealed source: **1.95.0 / build r195 ("Feet on the ground")**,
 2026-12-11. Archived, audited and runtime-checked. The release workflow
 publishes the tag, notes and HTML, then builds the Windows setup and portable
-executables (182 revisions, r04 to r194). r143 to r158 were
+executables (183 revisions, r04 to r195). r143 to r158 were
 never packaged; before r159 the latest packaged pair was 1.42.0 (r142). r121 was never packaged; r122
 carries it. 1.31.0 was never issued — r131 shipped without a version
 stamp, so the version skips from 1.30.0 to 1.32.0. **r136-r139 ("reference
@@ -33,12 +33,12 @@ guessed at.
     app/            The live Electron project — this is the thing you work in
       main.js         Electron main process. Registers a custom app:// scheme
                       (standard + secure + fetch/CORS) so Web Bluetooth and
-                      the strain-archive lookups work. BUILD_REVISION = 'r194'
+                      the strain-archive lookups work. BUILD_REVISION = 'r195'
       preload.js      Bridge for the Bluetooth device chooser
       renderer/
         index.html    THE GAME. About 8.2 MB. Byte-identical to
                       revisions/phase 5 - world depth (r70-)/
-                      emberwatch_3_r194-a-family-behind-every-door.html
+                      emberwatch_3_r195-feet-on-the-ground.html
       package.json    electron ^43.4.1, electron-builder ^26.15.3
       package-lock.json
       node_modules/   224 packages — DO NOT BACK UP, `npm install` rebuilds it
@@ -63,12 +63,12 @@ guessed at.
                       phase 4 - streets, crowds, inner city (r53-r69)  15 files
                       phase 5 - world depth (r70-)                       active
                       test plans/   EMBERWATCH_R51 and R52 test plans
-                    Phase 5 currently contains r70-r194, minus the revisions
+                    Phase 5 currently contains r70-r195, minus the revisions
                     that lived under an hour, were never played, and were folded
                     into their successor rather than left as links nobody can
                     reach (r87, r89-r92, r102), and r136-r139, which were never
                     archived (see above). The live build:
-                    emberwatch_3_r194-a-family-behind-every-door.html
+                    emberwatch_3_r195-feet-on-the-ground.html
 
     variants/       Six alternate editions built on the current base, each a complete
                     standalone HTML file. Not forks — each is the live build
@@ -1331,6 +1331,18 @@ guessed at.
                           the title, road obstructions 0). The runtime audit
                           and the captures were stopped unfinished, at the
                           owner's word to push.
+    Dec 11     r195       Feet on the ground. Residents move fluidly: the
+                          step runs on distance walked with a stance and a
+                          swing, so the planted foot stays put (slide 0.72 to
+                          0.04); turns are arcs (largest turn in a frame 3.06
+                          to 0.25 rad); walking and standing blend, eased in
+                          and out; the body rises, rolls and leans with the
+                          step; heads follow you. Within sight residents walk
+                          at a brisk walk for their stride, 2.8 steps a
+                          second. Verified: probe-gait on both builds with a
+                          fair clock, the street households, cost a frame,
+                          audits, unit tests, diagnostics against r194, boot
+                          time, variants 6/6, smoke.
     Dec 11     r194       A family behind every door. The 1,180 house cells
                           nobody from the street sleeps in each have their
                           own household in the still hours (2,502 people, one

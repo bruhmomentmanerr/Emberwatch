@@ -265,6 +265,8 @@ quality 72-80, 300-500 KB quantised.
 | A window lands on a buttress outside | Placed by eye from inside | Put windows in the bays between the buttresses (`HALL_DRESS` bays) |
 | A room's furniture blocks the door in small rooms only | Placed as a fraction of the room, not by the player's 0.5 m radius | Place against the lane from the door with the body's radius; run `probe-door-sweep.js` over every cell |
 | A house cell says it is in the Eastern Wilds | Cells are built out past the east wall, and position-based systems read the player's position | Inside a cell, use the cell's doorstep (`outsideX`, `outsideZ`) for anything that asks where the player is |
+| Animation measured as worse than it looks, or better | The game draws to the screen more than once a frame, and under software rendering the page's clock runs about 20 times the game's step | Sample once a frame, and make the page's clock run 50 ms a frame (`probe-gait.js`) before comparing builds |
+| Feet slide however the legs are tuned | Legs swing at a fixed rate while the body's speed varies; or a sine swing, which moves the planted foot at a varying speed | Advance the step by distance walked, with a linear stance and a swing that meets its rate (`npcLegWave`) |
 
 ---
 
