@@ -264,6 +264,7 @@ quality 72-80, 300-500 KB quantised.
 | Furniture still reads as a kit after bevelling | Its proportions are thin; edges are not what makes heavy furniture read heavy | Thicken tops, legs and pedestals in the helpers, keep footprints and heights; a bevel cost 0.8 MB for little to see |
 | A window lands on a buttress outside | Placed by eye from inside | Put windows in the bays between the buttresses (`HALL_DRESS` bays) |
 | A room's furniture blocks the door in small rooms only | Placed as a fraction of the room, not by the player's 0.5 m radius | Place against the lane from the door with the body's radius; run `probe-door-sweep.js` over every cell |
+| A house cell says it is in the Eastern Wilds | Cells are built out past the east wall, and position-based systems read the player's position | Inside a cell, use the cell's doorstep (`outsideX`, `outsideZ`) for anything that asks where the player is |
 
 ---
 

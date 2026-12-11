@@ -216,7 +216,7 @@
   </div>
 </div>
 <div id="puffPanel" role="dialog" aria-modal="true" aria-label="Puffco controls" aria-hidden="true">
-<div id="puffHead"><span>◈ Puffco — r193 Every door walked</span><span class="sp"></span><button id="puffClose" aria-label="Close Puffco controls">✕</button></div>
+<div id="puffHead"><span>◈ Puffco — r194 A family behind every door</span><span class="sp"></span><button id="puffClose" aria-label="Close Puffco controls">✕</button></div>
   <div id="puffBody">
     <div id="puffStatus" class="pst">disconnected</div>
     <button class="pbtn primary" id="puffConnect">🔗 Connect device</button>
@@ -7955,6 +7955,7 @@ function enterCell(rec){
 function leaveCell(rec){
   player.x=rec.outsideX; player.z=rec.outsideZ; player.y=surfaceAt(rec.outsideX,rec.outsideZ); player.vy=0; player.onGround=true;
   if(rec.cell.group)rec.cell.group.visible=false;
+  hideFolk(rec);
 }
 // Inside a cell, its own colliders; nothing else is up there.
 function cellBlocked(x,z){ const rec=activeInterior; if(!rec||rec.kind!=='cell'||!rec.cellColliders)return false; return rec.cellColliders.some(c=>colliderContains(c,x,z)); }
@@ -7978,10 +7979,78 @@ function cellBarred(rec){ const w=currentWatch(); return !!(w&&w.id==='still'&&a
 function tryCell(rec){
   if(!cellBarred(rec)){ enterCell(rec); return; }
   const home=cellHousehold(rec);
-  if(!home.length){ showGameToast('You knock. Nobody answers; the door of '+rec.name+' is barred for the night.',4200); return; }
+  if(!home.length){
+    // (r194) Nobody from the street sleeps here: the house's own people do.
+    const plan=folkPlan(rec);
+    if(!plan.length){ showGameToast('You knock. Nobody answers; the door of '+rec.name+' is barred for the night.',4200); return; }
+    const opener=plan.find(p=>p.index<2)||plan[0];
+    showGameToast(opener.name+' unbars the door and blinks at you: “At this hour? In, then, and keep your voice down.”',4800);
+    rec.quietEntry=true; enterCell(rec); seatFolk(rec); return;
+  }
   showGameToast(home[0].name+' unbars the door and blinks at you: “At this hour? In, then, and keep your voice down.”',4800);
-  enterCell(rec); seatHousehold(rec,home);
+  rec.quietEntry=true; enterCell(rec); seatHousehold(rec,home);
 }
+// (r194) The houses' own people. r192 found sleepers for 133 of the 1,313 cells
+// among the city's 380 residents, and the city cannot walk many more: each
+// resident on the street is a figure in the batch and a path every frame. A
+// house's own household never walks the street; they are its people in the
+// still hours, made when you knock and put away when you leave. Who they are
+// comes from the cell's slot, so the same family answers the same door every
+// night: one to three people sharing a surname, the third, where there is one,
+// a child or an elder asleep in the bed; a working cell's people are at their
+// work. A household from the street, where the cell has one, comes first.
+const FOLK_WOMEN=['Agna','Bettrys','Briar','Calla','Della','Edda','Faye','Gwen','Hilde','Ilse','Jessa','Kat','Liesl','Maud','Mirren','Nell','Odile','Orla','Peg','Rhosyn','Senna','Tilda','Una','Vanna','Wynn','Yselle','Zora'];
+const FOLK_MEN=['Alder','Ansel','Bram','Brann','Cole','Dunstan','Edric','Falk','Garr','Hal','Hew','Idris','Jory','Kit','Lud','Mattock','Ned','Osric','Piet','Ralf','Silas','Tam','Urien','Wat'];
+// The surnames and the robes are read from the street's people when first asked
+// for: those tables are made further down, after this runs.
+let FOLK_SURNAMES=null, FOLK_ROBES=null;
+const FOLK_MORE_SURNAMES=['Brackwater','Candlewick','Dovecote','Fenwick','Gallow','Harrow','Lark','Mossop','Pennick','Rushden','Tanner','Wicke'];
+const FOLK_LINES={
+  tend:['Mind the step. The fire wants feeding till the bell, and I am the one who feeds it.','Could not sleep. Never can, in the still hours. You neither, by the look of you.','There is water in the jug. Leave the stew; that is tomorrow\'s.','Sit by the fire a moment if you like. It is the one warm thing in the house.'],
+  sit:['We do not get callers this late. Not ones who knock, anyway.','The watch went by a while ago. Quiet out there tonight?','Sit if you like. Stools are for sitting.','You will want to be on your way before the bell, I expect.'],
+  forges:['The forge never goes all the way out. Someone has to keep the coals.','Mind your sleeves near the hearth. I have lost two shirts to it this month.'],
+  granary:['Counting sacks. Somebody is always short in the morning, and it is never me.','Rats do not keep the still hours, so neither do I.'],
+  yards:['The casks will not mind themselves.','A cooper\'s work is never done. Ask my back.'],
+  shops:['We open at the bell. Come back then and I will sell you something.','Stock-taking. It is the only quiet hour I get.']};
+function folkPlan(rec){
+  if(rec.folkPlan)return rec.folkPlan;
+  FOLK_SURNAMES??=[...OUTER_LAST.filter(s=>!s.startsWith('of ')),...FOLK_MORE_SURNAMES]; FOLK_ROBES??=[...new Set(OUTER_RESIDENTS_BAKED.map(r=>r[3]))];
+  const slot=rec.cell.slot, trade=rec.cell.trade, h=k=>planHash(slot*13+k*101+7,k*37-slot*3+911);
+  const spots=trade?2:3, pick=(a,k)=>a[Math.floor(h(k)*a.length)%a.length];
+  const size=trade?(h(1)<.55?1:2):(h(1)<.25?1:h(1)<.62?2:3);
+  const taken=new Set(villagers.map(n=>n.name)), surname=pick(FOLK_SURNAMES,2), species=Math.floor(h(3)*NPC_STATURE.length)%NPC_STATURE.length;
+  const plan=[];
+  for(let i=0;i<Math.min(size,spots);i++){
+    const third=i===2, child=third&&h(4)<.6, elder=third&&!child, fem=i===0?h(5)<.5:i===1?h(5)>=.5:h(6)<.5;
+    let name='';
+    for(let k=0;k<6&&(!name||taken.has(name));k++)name=pick(fem?FOLK_WOMEN:FOLK_MEN,10+i*7+k)+' '+surname;
+    taken.add(name);
+    plan.push({name,fem,child,elder,species,index:i,robe:pick(FOLK_ROBES,20+i),line:pick(FOLK_LINES[trade||(i===0?'tend':'sit')],30+i)});
+  }
+  return rec.folkPlan=plan;
+}
+function folkFigure(p){
+  const name=p.name, signature=[...name].reduce((value,char)=>((value*31)+char.charCodeAt(0))>>>0,7);
+  const variant=p.fem?[5,1,7][signature%3]:[1,3,6][signature%3], bodyType=(signature>>>23)%NPC_BUILD.length;
+  const style={glasses:(signature>>>12)%8===0,hairLocks:(signature>>>21)%5===0||variant===5,cuffs:true,sockBands:variant===5||variant===2,moonPale:false,skyMarked:false};
+  const spec=npcKitLook(name,{signature,species:p.species,variant,bodyType,robe:p.robe,style,look:{fem:p.fem,child:p.child,elder:p.elder}});
+  const rig=npcKitRig(spec), g=rig.g;
+  mergeTinted(rig.headPivot);
+  g.scale.setScalar(NPC_STATURE[p.species]*(spec.child?.82:1));
+  g.traverse(o=>{ if(o.isMesh){ o.castShadow=false; o.receiveShadow=true; } });
+  g.visible=false; scene.add(g);
+  return {name,g,parts:{headPivot:rig.headPivot,leftArm:rig.leftArm,rightArm:rig.rightArm,leftLeg:rig.leftLeg,rightLeg:rig.rightLeg,leftKnee:rig.leftKnee,rightKnee:rig.rightKnee},kitHip:rig.dims.hip,plan:p};
+}
+function seatFolk(rec){
+  const spots=rec.cell.spots||[], plan=folkPlan(rec);
+  if(!rec.cell.folk)rec.cell.folk=plan.map(folkFigure);
+  rec.cell.folk.forEach((f,i)=>{ const spot=spots[f.plan.index]; if(!spot)return;
+    const g=f.g; g.position.set(spot[0],spot[4],spot[1]); g.rotation.y=spot[2]; f.homePoseDrop=0; f.pose=spot[3];
+    poseAtHome(f,spot[3]); g.visible=true;
+    const asleep=spot[3]==='lie', said=asleep?f.name+(f.plan.child?' is asleep, one arm flung out of the blanket. You leave them be.':' is asleep under the blanket, breathing slow. You leave them be.'):f.name+': “'+f.plan.line+'”';
+    f.offer={x:spot[0],z:spot[1],label:(asleep?'look in on ':'talk with ')+f.name,button:asleep?'LOOK':'TALK',act:()=>showGameToast(said,5200)}; });
+}
+function hideFolk(rec){ for(const f of rec.cell.folk||[]){ f.g.visible=false; f.offer=null; } }
 function seatHousehold(rec,home){
   const spots=rec.cell.spots||[];
   home.forEach((npc,i)=>{ const spot=spots[i]; if(!spot||npc.atHome===rec)return;
@@ -76152,7 +76221,7 @@ const NPC_KIT_LOOKS={
 function npcKitLook(name,o){
   // o: {signature, species, variant, bodyType, robe, look}
   const R=npcRand(o.signature^0x9e3779b9), pick=a=>a[Math.floor(R()*a.length)], chance=p=>R()<p, j=a=>(R()-.5)*a;
-  const L=NPC_KIT_LOOKS[name]||{}, species=L.species??o.species, v=o.variant;
+  const L=o.look?{...(NPC_KIT_LOOKS[name]||{}),...o.look}:NPC_KIT_LOOKS[name]||{}, species=L.species??o.species, v=o.variant;
   // (r168) Proportions set against a canon and measured in head heights
   // (chin to crown, the way figures are judged): the owner, on r167, "still
   // stocky and skinny". Measured over 120 residents, r167's were 5.4 heads
@@ -78058,7 +78127,10 @@ function wardAt(x,z){
   if(deg<225)return'The Western Wilds';
   return'The Southern Wilds';
 }
-function updateWayfinder(t){if(t-lastWayfinderAt<.16)return;lastWayfinderAt=t;const ward=wardAt(player.x,player.z);
+// (r194) A house cell is built out past the east wall, so by the player's own
+// position every one of them was in the Eastern Wilds, banner and all. Inside
+// one, the ward is the one outside its door.
+function updateWayfinder(t){if(t-lastWayfinderAt<.16)return;lastWayfinderAt=t;const cell=activeInterior?.kind==='cell'?activeInterior:player.y>CELL_POCKET.y-50?interiorRoomAt(player.x,player.z):null,ward=cell?wardAt(cell.outsideX,cell.outsideZ):wardAt(player.x,player.z);
   const watch=currentWatch();
   if(watch&&watch.name!==lastWatchName){
     lastWatchName=watch.name;
@@ -79113,6 +79185,7 @@ function updateVillagers(t,dt){ const villagersStarted=performance.now(); FRAME_
   // the keeper are both in reach, and until r113 E could only ever reach one of
   // them. Ties keep the old order: resident, then door, then world detail.
   const offers=[];
+  if(activeInterior?.kind==='cell')for(const f of activeInterior.cell.folk||[]){ if(!f.offer)continue; const dx=player.x-f.offer.x,dz=player.z-f.offer.z,d=dx*dx+dz*dz; if(d<4&&d<worldDistance){ worldDistance=d; worldInteraction=f.offer; } }
   if(closest&&best<18)offers.push({kind:'villager',target:closest,d:best});
   if(door)offers.push({kind:'door',target:door,d:doorDistance});
   if(worldInteraction)offers.push({kind:'world',target:worldInteraction,d:worldDistance});
@@ -79135,12 +79208,14 @@ function updateVillagers(t,dt){ const villagersStarted=performance.now(); FRAME_
 function interiorRoomAt(px,pz){for(const door of interiorDoors){let dx=px-door.cx,dz=pz-door.cz;if(door.ry){const co=Math.cos(door.ry),si=Math.sin(door.ry),lx=dx*co-dz*si,lz=dx*si+dz*co;dx=lx;dz=lz;}if(dx>-door.w/2&&dx<door.w/2&&dz>-door.d/2&&dz<door.d/2)return door;}return null;}
 function syncActiveInterior(){
   const room=interiorRoomAt(player.x,player.z); if(room===activeInterior)return;
-  if(room){activeInterior=room;showGameToast('You enter '+room.name+' — '+(room.purpose||'a room with its own small routine')+'.');}
+  // (r194) After a knock the one who unbarred the door has had their say; the
+  // room's own line would replace it in the next frame, before it could be read.
+  if(room){activeInterior=room;if(room.quietEntry)room.quietEntry=false;else showGameToast('You enter '+room.name+' — '+(room.purpose||'a room with its own small routine')+'.');}
   else{activeInterior=null;showGameToast('You step back out into Vaneth.');}
   saveGameState();
 }
 function offerLabel(o){ return o.kind==='door'?(activeInterior===o.target?'leave '+o.target.name:o.target.kind==='cell'&&cellBarred(o.target)?'knock at '+o.target.name:doorLocked(o.target)?'try the shuttered door of '+o.target.name:'enter '+o.target.name):o.kind==='villager'?'talk with '+o.target.name:(typeof o.target.label==='function'?o.target.label():o.target.label); }
-function offerButton(o){ return o.kind==='door'?(activeInterior===o.target?'LEAVE':o.target.kind==='cell'&&cellBarred(o.target)?'KNOCK':'ENTER'):o.kind==='villager'?'TALK':'LOOK'; }
+function offerButton(o){ return o.kind==='door'?(activeInterior===o.target?'LEAVE':o.target.kind==='cell'&&cellBarred(o.target)?'KNOCK':'ENTER'):o.kind==='villager'?'TALK':o.target.button||'LOOK'; }
 function actOn(o){
   if(o.kind==='door'){ if(o.target.kind==='cell'){ if(activeInterior===o.target)leaveCell(o.target); else tryCell(o.target); return; }
     if(activeInterior===o.target){player.x=o.target.outsideX;player.z=o.target.outsideZ;}else if(doorLocked(o.target)){visitShop(o.target.shop);}else{player.x=o.target.insideX;player.z=o.target.insideZ;} return; }
@@ -81053,7 +81128,7 @@ setTimeout(()=>document.getElementById('gameTitle').classList.add('faded'),4600)
 setTimeout(()=>document.getElementById('hint').classList.add('faded'),10000);
 function emberDiagnostics(){
   const info=renderer.info,plan=CITY_PLAN.audit||auditCityPlan();
-return{revision:'r193',world:{innerBuilt,carts:CARTS.length,clutter:WORK_CLUTTER,lotYards:LOT_YARDS,roadEnds:ROAD_ENDS,lanternPrune:LANTERN_PRUNE,seed:WORLD_SEED,layoutVersion:WORLD_LAYOUT_VERSION,lighting,three:THREE.REVISION,lights:THREE.EMBERWATCH_LIGHTS||null,bloom:BLOOM.on,shaderWarmMs:Math.round(shaderWarmMs),shaderWarmPasses,loadTimes:loadTimes(),homes:interiorDoors.filter(door=>door.kind==='home').length},visualCanon:{version:VISUAL_CANON.version,sites:VISUAL_CANON.sites.length,authored:VISUAL_CANON.authored.length,captures:VISUAL_CANON.captures.length,meteors:VISUAL_CANON.meteors.length,rain:!!VISUAL_CANON.rain,rainLevel:+(VISUAL_CANON.rain?.level||0).toFixed(2),skyEvent:VISUAL_CANON.events.phase||'quiet',omen:+(VISUAL_CANON.omen?.level||0).toFixed(2),moonDir:[+MOON_DIR.x.toFixed(3),+MOON_DIR.y.toFixed(3),+MOON_DIR.z.toFixed(3)],mapStyleVersion:MAP_VISUAL_CANON_STYLE_VERSION,npcStyleVersion:NPC_VISUAL_CANON_STYLE_VERSION,referenceBuildVersion:REFERENCE_BUILD_MODE_VERSION,referencePlaces:VISUAL_CANON.authored.filter(entry=>entry.type==='reference-place').length,referenceRoles:villagers.filter(npc=>npc.referenceBuild).length,referenceRoleCounts:villagers.reduce((counts,npc)=>{if(npc.referenceBuild)counts[npc.referenceRole]=(counts[npc.referenceRole]||0)+1;return counts;},{}),npcStyleCounts:{...NPC_STYLE_COUNTS},npcActivePoses:villagers.reduce((counts,npc)=>{if(npc.visualCanonPose)counts[npc.visualCanonPose]=(counts[npc.visualCanonPose]||0)+1;return counts;},{})},player:{x:+player.x.toFixed(2),y:+player.y.toFixed(2),z:+player.z.toFixed(2),interior:activeInterior?.name||null,ward:lastWardName},city:{districts:plan.districts,parcels:plan.parcels,buildings:plan.buildings,anchors:plan.anchors,blockedAnchors:plan.blockedAnchors,roadOverlaps:plan.roadOverlaps,repairedAnchors:plan.repaired,sealedFacades:plan.sealed,wilderness:{features:outerBuilt.features.length,colliders:outerBuilt.colliders},shops:SHOPS.length,gateApproaches:auditGateApproaches(),roadObstructions:auditRoadObstructions(0)},interactions:{total:WORLD_INTERACTIONS.length,unreachable:WORLD_INTERACTIONS.filter(entry=>!worldInteractionReachable(entry)).map(entry=>entry.id)},runtime:{sceneChildren:scene.children.length,colliders:colliders.length,villagers:villagers.length,doors:interiorDoors.length,spells:spells.length,residentBatch:residentBatchInfo(),atmosphereParticles:cityAtmosphere?cityAtmosphere.particles.length+SMOKE.slots*SMOKE.per:0,contextLost:webglContextLost},renderer:{calls:info.render.calls,triangles:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,quality:{name:pxNames[pxi],scale:RS,antiAlias:'FXAA'}}};
+return{revision:'r194',world:{innerBuilt,carts:CARTS.length,clutter:WORK_CLUTTER,lotYards:LOT_YARDS,roadEnds:ROAD_ENDS,lanternPrune:LANTERN_PRUNE,seed:WORLD_SEED,layoutVersion:WORLD_LAYOUT_VERSION,lighting,three:THREE.REVISION,lights:THREE.EMBERWATCH_LIGHTS||null,bloom:BLOOM.on,shaderWarmMs:Math.round(shaderWarmMs),shaderWarmPasses,loadTimes:loadTimes(),homes:interiorDoors.filter(door=>door.kind==='home').length},visualCanon:{version:VISUAL_CANON.version,sites:VISUAL_CANON.sites.length,authored:VISUAL_CANON.authored.length,captures:VISUAL_CANON.captures.length,meteors:VISUAL_CANON.meteors.length,rain:!!VISUAL_CANON.rain,rainLevel:+(VISUAL_CANON.rain?.level||0).toFixed(2),skyEvent:VISUAL_CANON.events.phase||'quiet',omen:+(VISUAL_CANON.omen?.level||0).toFixed(2),moonDir:[+MOON_DIR.x.toFixed(3),+MOON_DIR.y.toFixed(3),+MOON_DIR.z.toFixed(3)],mapStyleVersion:MAP_VISUAL_CANON_STYLE_VERSION,npcStyleVersion:NPC_VISUAL_CANON_STYLE_VERSION,referenceBuildVersion:REFERENCE_BUILD_MODE_VERSION,referencePlaces:VISUAL_CANON.authored.filter(entry=>entry.type==='reference-place').length,referenceRoles:villagers.filter(npc=>npc.referenceBuild).length,referenceRoleCounts:villagers.reduce((counts,npc)=>{if(npc.referenceBuild)counts[npc.referenceRole]=(counts[npc.referenceRole]||0)+1;return counts;},{}),npcStyleCounts:{...NPC_STYLE_COUNTS},npcActivePoses:villagers.reduce((counts,npc)=>{if(npc.visualCanonPose)counts[npc.visualCanonPose]=(counts[npc.visualCanonPose]||0)+1;return counts;},{})},player:{x:+player.x.toFixed(2),y:+player.y.toFixed(2),z:+player.z.toFixed(2),interior:activeInterior?.name||null,ward:lastWardName},city:{districts:plan.districts,parcels:plan.parcels,buildings:plan.buildings,anchors:plan.anchors,blockedAnchors:plan.blockedAnchors,roadOverlaps:plan.roadOverlaps,repairedAnchors:plan.repaired,sealedFacades:plan.sealed,wilderness:{features:outerBuilt.features.length,colliders:outerBuilt.colliders},shops:SHOPS.length,gateApproaches:auditGateApproaches(),roadObstructions:auditRoadObstructions(0)},interactions:{total:WORLD_INTERACTIONS.length,unreachable:WORLD_INTERACTIONS.filter(entry=>!worldInteractionReachable(entry)).map(entry=>entry.id)},runtime:{sceneChildren:scene.children.length,colliders:colliders.length,villagers:villagers.length,doors:interiorDoors.length,spells:spells.length,residentBatch:residentBatchInfo(),atmosphereParticles:cityAtmosphere?cityAtmosphere.particles.length+SMOKE.slots*SMOKE.per:0,contextLost:webglContextLost},renderer:{calls:info.render.calls,triangles:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,quality:{name:pxNames[pxi],scale:RS,antiAlias:'FXAA'}}};
 }
 // Every resident exists by now — the authored ones, the ward generator, and the
 // outer quarters. Homes, work and ties are drawn once, here, over the finished
@@ -81288,7 +81363,7 @@ window.EMBER={kit:{fronts:CITY_FRONTS,lanterns:CITY_LANTERNS,lots:CITY_LOTS,shop
   // (r154) What a probe standing at x, z would touch, within reach of it.
   // (r176) the places' moods and the look, live: a probe tunes them and a
   // shot reads the result (tools/match-score.py scores it)
-  moods:PLACE_MOODS, cinematic:CINEMATIC_LOOK, cells:{doors:CELL_DOORS,built:CELL_BUILT,opened:CELLS_OPENED,households:CELL_HOUSEHOLDS,selfTest:doorSelfTest,enter:enterCell,leave:leaveCell,knock:tryCell,household:cellHousehold,benches:BENCH_SEATS},
+  moods:PLACE_MOODS, cinematic:CINEMATIC_LOOK, cells:{doors:CELL_DOORS,built:CELL_BUILT,opened:CELLS_OPENED,households:CELL_HOUSEHOLDS,folk:folkPlan,selfTest:doorSelfTest,enter:enterCell,leave:leaveCell,knock:tryCell,household:cellHousehold,benches:BENCH_SEATS},
   collidersAt:(x,z,reach=1)=>collidersNearPoint(x,z).filter(c=>Math.hypot(c.x-x,c.z-z)<c.r+reach).map(c=>({x:+c.x.toFixed(2),z:+c.z.toFixed(2),r:+c.r.toFixed(2),box:c.box?[+(c.hw*2).toFixed(2),+(c.hd*2).toFixed(2)]:null,wall:!!c.wall,blocks:colliderContains(c,x,z)})),
   forest:()=>({loaded:!!FOREST.mesh,trees:FOREST.spots?FOREST.spots.length:0,kinds:{...FOREST.kinds},visible:FOREST.visible,cut:Math.round(FOREST.cut),fireflies:{seated:FIREFLIES.fly.filter(f=>f.home).length,lit:FIREFLIES.lit,level:+FIREFLIES.level.toFixed(2)}}),
   overlayOpen:()=>anyOverlayOpen(),lampLight,lampPower,LAMP_REACH,bloom:BLOOM,obstructions:auditRoadObstructions,flow:residentFlowReport};
@@ -81423,7 +81498,7 @@ setTimeout(()=>{ if(!started){ document.getElementById('startBtn').style.display
 })();
 </script>
 
-<!-- Emberwatch — Heatline — variant layer over base r193 -->
+<!-- Emberwatch — Heatline — variant layer over base r194 -->
 <script>
 /* ==========================================================================
    EMBERWATCH — HEATLINE                                       variant layer
