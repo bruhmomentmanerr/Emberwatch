@@ -1,115 +1,150 @@
-**r194 — a family behind every door** · 1.94.0 · 2026-12-11 · phase 5, world depth
+**r195 — feet on the ground** · 1.95.0 · 2026-12-11 · phase 5, world depth
 
 ### Summary
 
-A family behind every door. The 1,180 house cells nobody from the street sleeps in each have their own household in the still hours (2,502 people, one to three a house, children and elders asleep in the beds), made when you knock and spoken to where they sit. The knock's greeting is no longer replaced by the room's line, and a cell's banner names the ward outside its door, not the Eastern Wilds. Verified: a knock in the game, the street households, audits, unit tests, diagnostics against r193, boot time, variants 6/6, smoke.
+Feet on the ground. Residents move fluidly: the step runs on distance walked with a stance and a swing, so the planted foot stays put (slide 0.72 to 0.04); turns are arcs (largest turn in a frame 3.06 to 0.25 rad); walking and standing blend, eased in and out; the body rises, rolls and leans with the step; heads follow you. Within sight residents walk at a brisk walk for their stride, 2.8 steps a second. Verified: probe-gait on both builds with a fair clock, the street households, cost a frame, audits, unit tests, diagnostics against r194, boot time, variants 6/6, smoke.
 
 ### Patch notes
 
-**State: r194 / 1.94.0, "A family behind every door".** Built on r193. The
-owner asked for the to-do list to be worked from a random pick; the pick was
-the empty houses at night. Next on the owner's list, after this, is the
-residents' movement: fluid, as a PS2-era game's people move (see the end of
-this section).
+**State: r195 / 1.95.0, "Feet on the ground".** Built on r194. The owner, on
+r193: "more npc work after to make them far more realistic and less clunky,
+realistic is the wrong word but fluid like a ps2 game".
 
-### What was wrong
+### Measuring it
 
-After r192, 193 of the city's 380 residents slept in 133 of the 1,313 house
-cells. The other 1,180 were empty at night: a knock in the still hours got
-"Nobody answers" from almost every door in the city. More residents on the
-street would fill them, but each is a figure in the resident batch and a path
-every frame.
+`tools/probes/probe-gait.js` follows one walker with the camera and captures
+60 consecutive frames, and measures every resident within 45 m, every frame:
 
-Two more things turned up while testing:
+- the largest turn in one frame;
+- limb pops: a jump in a limb's speed, its angle's second difference over
+  three frames above 0.2 rad, counted walking, standing, and starting or
+  stopping;
+- foot slide: how far the planted foot (the lower one) moves against how far
+  the body moves, frame to frame, while walking. 0 is a foot that stays put.
 
-- **The knock's greeting was never seen.** The one who unbarred the door said
-  their piece, and the room's own line ("You enter the cramped cottage — …")
-  replaced it in the next frame. True since r188.
-- **Every cell was in the Eastern Wilds.** The cells are built out past the
-  east wall (`CELL_POCKET`), and the banner and the first-visit description
-  went by the player's position, so stepping into a North Ward cottage said
-  "The Eastern Wilds" and "Standing stones and a long silence east of the
-  wall". True since r186.
+Two traps cost an hour before the numbers meant anything, and both are in
+the probe now:
+
+- **The game draws to the screen more than once a frame.** A sample at every
+  draw counted each frame twice, and every walker looked as if it stopped
+  every other frame.
+- **The old animation ran on the page's clock, the new on the game's step.**
+  Under software rendering a frame takes about a second of the clock but the
+  step is capped at 50 ms, so the old legs jumped a second of their cycle
+  every frame, which no player sees. The probe makes the page's clock run
+  50 ms a frame, so both are timed as they are at 20 fps.
+
+### What was clunky
+
+Measured on r194, the clock fair:
+
+- **The feet slid**: the planted foot moved 0.72 as far as the body did
+  (median). The legs swung at a fixed rate per people whatever the pace, at
+  about half the rate a resident's 2.7 m/s needed.
+- **Turns were cuts**: the body took each new heading in one frame, up to
+  3.06 rad (175 degrees) at once, at every corner of a path, and to face you.
+- **Starting and stopping popped**: walking and standing ran on two clocks,
+  so the limbs jumped as one gave way to the other. 22 of 46 frames where a
+  resident set off or stopped had a leg pop.
+- **The body was a post**: no rise and fall with the step, no lean, no
+  weight; arms hung the same distance out walking as standing.
 
 ### What changed
 
-- **The houses' own households** (`folkPlan`, `folkFigure`, `seatFolk`,
-  `hideFolk`). A cell nobody from the street sleeps in has a household of its
-  own, who never walk the street. Who they are comes from the cell's slot, so
-  the same family answers the same door every night: one to three people
-  sharing a surname (`FOLK_SURNAMES`: the outer residents' surnames and twelve
-  more), given names from `FOLK_WOMEN` and `FOLK_MEN`, never the name of a
-  resident on the street. In a home the first tends the fire, the second sits
-  at the table, and the third, where there is one, is a child or an elder
-  asleep in the bed. A working cell's one or two people are at its work. They
-  are built from the residents' kit (`npcKitLook`, `npcKitRig`, which now take
-  a look from the caller: man or woman, child, elder) when you knock in the
-  still hours, posed with `poseAtHome`, and hidden when you leave; a second
-  knock shows the same figures again. A household from the street, where the
-  cell has one, comes first, as before.
-- **Talking to them.** Within 2 m of one, the offer is "talk with" them (or
-  "look in on" a sleeper), and they answer with a line for their place: the
-  fire, the table, the forge, the granary, the cooper's yard, the shop.
-  Sleepers are let be. This uses the world-detail offer (a `button` on it now
-  names the action), not the dialogue, which needs a resident's whole life.
-- **The greeting is kept**: after a knock the room's entry line is skipped
-  once (`quietEntry`).
-- **The ward inside a cell** is the ward outside its door
-  (`updateWayfinder`), for the banner and the first-visit description.
+In `updateVillagers`, and the functions before it (`npcStepLength`,
+`npcPace`, `npcLegWave`, `npcAngle`):
+
+- **The step runs on distance walked** (`gaitPh`): one stride, two steps,
+  per twice the step length, which is what the foot on the ground travels
+  under the hip. Its rate is smoothed over a few frames, since the body's own
+  step is uneven.
+- **A step has a stance and a swing** (`npcLegWave`). The leg on the ground
+  goes back at one rate, the body's, for a little over half the stride
+  (`NPC_STANCE`); the other swings through on a cubic that leaves and meets
+  that rate, reaching a little past either end. No corner anywhere. The knee
+  bends only in the swing. The stride is 30% longer than the old swing
+  (`NPC_STRIDE_GAIN`); the arms keep their old swing, timed to the legs.
+- **Walking and standing are one motion**, weighted by `walkEase`, which
+  rises over about 0.4 s as a resident sets off and falls over about 0.3 s as
+  they stop. The pace eases in with it, slows into a sharp turn, and slows
+  over the last metre of a walk (`npcPace`).
+- **Turns are arcs.** Whatever sets a resident's heading sets where they are
+  to face; what is drawn turns toward it, quickly for a small change and at
+  no more than 5 rad/s walking, 3.5 standing. A heading set from outside the
+  loop (a shopkeeper turning to you, a resident come out of their house) is
+  taken as a new target.
+- **The body moves with the step**: it rises over the planted leg twice a
+  stride, rolls a little onto it and leans 4 degrees into the walk.
+  Standing, it shifts its weight from one foot to the other, that knee easing,
+  and the head looks about; within 5.5 m and somewhere in front, the head
+  follows you, walking or not.
+- **A brisk walk, where you can see it** (`NPC_STEPS_MAX`, 2.8 steps a
+  second). With the feet planted, 2.7 m/s was a jog: a gnome took nearly six
+  steps a second to keep it. A resident within sight now walks at what their
+  stride gives at a brisk walk: a median 1.3 m/s, the slowest 0.7. Beyond 46 m,
+  where a resident is a few pixels tall, the old pace stands, so the rounds
+  and the walk home at night take as long as they did: the farthest round
+  is 382 m from its door (95% are within 200 m), which a gnome at the near
+  pace would take three watches to walk. The pace eases between the two.
+- Residents beyond 46 m skip all of this, as they already skipped their limbs,
+  and stand upright.
 
 ### Result
 
-All 1,180 empty cells have a household: 290 of one, 458 of two, 432 of three;
-2,502 people, 244 of them children and 188 elders. No household has two people
-of one name, and none shares a name with a resident on the street. A knock
-builds a household in 35 to 38 ms. With the 193 street residents in their 133
-cells, every one of the 1,313 house cells has somebody at home in the still
-hours.
+Measured on r195, the clock fair, the same walker, against r194:
+
+- foot slide (median): 0.72 → 0.04;
+- largest turn in one frame: 3.06 → 0.25 rad;
+- leg pops starting or stopping: 22 of 46 frames → 0 of 34;
+- leg pops standing: 4 in 2,049 frames → 0 in 2,154;
+- leg pops walking: 13 in 1,062 frames → 29 in 1,175. With the near pace
+  at every distance it was 6 in 1,153, so the difference is most likely
+  residents near the 41-46 m edge of sight, still slowing from the far pace;
+  that was not measured on its own;
+- arm pops walking: 14 → 12.
+
+The clip the owner was sent (r194 beside r195, 60 frames at 20 fps, exposure
+raised for the camera) is from this probe.
 
 ### Not done, and next
 
-- **Residents' movement, fluid as a PS2-era game's people** (the owner,
-  2026-12-01): walk cycles that blend instead of snapping, easing in and out
-  of a walk, turning in arcs rather than on the spot, weight shifts and head
-  turns when standing, sitting and rising as motions, feet that do not slide.
-- **The households sit still**: posed, not breathing or turning to look at
-  you; the same is true of the street residents at home.
-- **Cramped rooms**: 284 cells.
+- **Sitting and rising are still cuts**: the bench sitters and anyone posed at
+  home take their pose in one frame.
+- **The households of r194 sit still**: posed, not breathing or turning to
+  look at you.
+- **Residents beyond 46 m** keep the old pace and an instant turn.
+- **The resident update costs more**, about 0.4 ms a frame on this machine;
+  see Validation.
 
 ### Validation
 
-- **Run in the game** (`tools/probes/probe-cell-folk.js`), in the still
-  hours, standing on the doorstep of cell-6 (the cramped cottage, North Ward)
-  and knocking: the toast read "Piet Kettle unbars the door and blinks at
-  you: …"; Piet Kettle was at the hearth, Agna Kettle at the table, Vanna
-  Kettle (a child) asleep in the bed; by the table the offer read "talk with
-  Agna Kettle", and acting on it gave her line; the banner read North Ward.
-  On leaving all three were hidden; a second knock showed the same three. In
-  a smithy (cell-35), Ilse Tanner tended the forge and Garr Tanner stood at
-  the anvil. No page errors. Shot from the door, at the bed and in the smithy.
-- **The street households** (`p-house`), unchanged: 193 residents in 133
-  cells; a three-person household sent home all went in, and a knock seated
-  all three.
+- **Run in the game**, `probe-gait`, as above, both builds.
+- **The street households** (`p-house`): a three-person household sent home
+  in the still hours all went in, and a knock seated all three.
+- **What the residents cost a frame** (`p-npccost`, the working watch, 18
+  residents near, the city rendered at a quarter size so the renderer takes
+  less of the machine): the walk update 2.5 to 2.7 ms on r194 against 3.0 to
+  3.1 on r195, the residents' whole update 4.3 to 5.0 against 5.0 to 5.1.
+  Before the far residents were spared the new work it was 0.7 ms more.
 - **Source audits.** Every script block parses. Sections B and C are 0, and
-  markup and script agree. All 751 functions are reachable, none dead, and no
-  comment holds a call. Section A is 243, as in r193.
+  markup and script agree. All 755 functions are reachable, none dead, and no
+  comment holds a call. Section A is 243, as in r194.
 - **Unit tests** pass: switch frames, b9, Bluetooth pairing, and Lorax.
-- **Diagnostics against r193**, same profile: doors 1,515 (none blocked),
-  anchors 98 (none blocked), colliders 14,431, as r193. Render calls at the
-  spawn point vary from run to run: 508 in three runs of r194, 481, 520 and
-  520 in three of r193; the households are drawn only inside a cell.
+- **Diagnostics against r194**, same profile: doors 1,515 (none blocked),
+  anchors 98 (none blocked), colliders 14,431, as r194; render calls 508
+  against 491, which vary from run to run.
 - **Boot time**, three runs each, alternated, from the game's own load report:
-  - r193: 6.0, 6.8 and 5.4 s
-  - r194: 5.8, 6.1 and 5.5 s
-- **Variants** 6/6 built, and 6/6 boot and report r194.
-- **Smoke check** clean: the game boots at r194, the Bluetooth chooser
+  - r194: 5.3, 5.1 and 5.7 s
+  - r195: 5.5, 5.3 and 5.6 s
+- **Variants** 6/6 built, and 6/6 boot and report r195.
+- **Smoke check** clean: the game boots at r195, the Bluetooth chooser
   selects and cancels, pairing is confirmed and the WebGL context holds.
 - The live source and its archive are byte-identical.
 
 ### In the code
 
-- 8.43 MB (+6,806 bytes on r193).
-- 4 functions added: `folkFigure`, `folkPlan`, `hideFolk`, `seatFolk`.
+- 8.44 MB (+7,422 bytes on r194).
+- 4 functions added: `npcAngle`, `npcLegWave`, `npcPace`, `npcStepLength`.
 
 ### Play it
 
