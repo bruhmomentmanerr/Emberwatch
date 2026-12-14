@@ -25,8 +25,7 @@
 // Shots are taken at full render scale so they are legible.
 //
 // This used to live in a temporary folder from one session. It is part of the
-// project now because PROJECT.md, the audit prompt and the night-shift skill
-// all depend on it.
+// project now because PROJECT.md and the audits depend on it.
 const { app, BrowserWindow } = require('electron');
 const fs = require('fs');
 const path = require('path');

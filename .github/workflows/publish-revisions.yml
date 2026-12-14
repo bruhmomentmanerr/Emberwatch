@@ -9,7 +9,7 @@ name: Publish revisions
 
 on:
   push:
-    branches: [main, claude/festive-gates-b8h6ds]
+    branches: [main]
     paths:
       - releases/manifest.json
       - releases/notes/**

@@ -6,10 +6,7 @@ owner's references: a place, a character, an interior, a sky.
 
 This is everything learned from matching the Veilscar vista to the owner's
 wizard reference over r176-r180 (score 29 to 59, every region of the frame
-measured), set against the whole style study the owner supplied. It is
-written for an agent coming in cold. The skill
-`.claude/skills/style-match/SKILL.md` is the short procedure; this is the
-why behind it.
+measured), set against the whole style study I collected.
 
 The references live in `tools/video-frames/reference/`:
 
@@ -272,7 +269,7 @@ quality 72-80, 300-500 KB quantised.
 
 ## 6. Before shipping a visual change
 
-Everything in CLAUDE.md's checklist, plus:
+Everything in the README's audit list, plus:
 
 - **Diagnostics against the last release**, same harness profile: doors,
   anchors, gate approaches, colliders, render calls. Account for every

@@ -104,7 +104,6 @@ the release, its notes and the installer.
                   to ship — read §0 first
     CATALOG.md    the folder map and the per-revision timeline
     CHANGELOG.md  every revision's patch notes, newest first
-    NIGHT-LOG.md  the log of unattended work
 
 ## History
 
@@ -128,11 +127,25 @@ there.
 
 ## Working on it
 
-Read `CLAUDE.md`, then `PROJECT.md` §0 and §3, before changing anything. The
-rules that matter most: never edit the engine block by hand; never delete or
-overwrite an archived revision; run the audits before and after; verify in
-the harness, with screenshots, not by reading the code; and the game writes
-nothing to the Switch but `b9` and `b1`.
+Read `PROJECT.md` §0 and §3 before changing anything. The rules that matter
+most: never edit the engine block by hand; never delete or overwrite an
+archived revision; run the audits before and after; verify in the harness,
+with screenshots, not by reading the code; and the game writes nothing to the
+Switch but `b9` and `b1`.
+
+The audits, before and after any change:
+
+```bash
+node tools/check-parse.js     # every <script> block parses
+node tools/audit-source.js    # section B and C must stay at zero
+node tools/audit-dom.js       # markup ids vs script lookups
+node tools/audit-dead.js      # functions nothing live reaches; must be 0
+node tools/audit-comments.js  # comments that swallowed a call; must be none
+node tools/test-switch-frames.js
+node tools/test-switch-b9.js
+node tools/test-bluetooth-pairing.js # desktop pairing, no device writes
+node tools/test-lorax-connection.js  # simulated GATT, no physical device
+```
 
 When a revision is sealed, `node releases/build-notes.js` adds it to the
 manifest and the changelog, and pushing that publishes its tag and release
