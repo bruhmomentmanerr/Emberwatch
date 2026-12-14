@@ -281,7 +281,7 @@ be living patch notes, not a snapshot.
 > | QA captures | Approve by images, not claims. | Use named camera/player positions and repeatable screenshots after each visual pass. | Required set: lower-town overlook, citadel ascent, river bridge castle, memorial field, ruin waterfall, ritual site, rain oath, quiet companion skywatch. |
 >
 > **Immediate order.** First protect the authored-city rules and this visual
-> canon in docs. Second, let Claude's map rebuild allocate the big terrain and
+> canon in docs. Second, let the map rebuild allocate the big terrain and
 > vista anchors. Third, hand-author fixtures only after roads, doors, stairs,
 > and colliders are stable. Fourth, make lighting and materials serve those
 > places. Fifth, upgrade NPC bodies and poses enough that the world feels
@@ -5916,7 +5916,7 @@ over 30 seconds, 42 dialogue branches, 186 clear doors, four clear gate
 approaches, zero unreachable interactions, 361 calls / 1,428,614 triangles.
 `tools/harness/main.js` now treats a closed stdout/stderr pipe as the benign
 end-of-run condition it is, preventing its Electron EPIPE dialog. City layout,
-roads, colliders and Claude's city work are untouched.
+roads, colliders and the city work are untouched.
 
 **r129: resident hands, sealed.** The close-up report on Jarek Quarrier was
 correct: sleeves ended as blunt blocks and his held hammer masked the wrist.
@@ -6488,10 +6488,7 @@ Never delete one; never overwrite one that has shipped.
       docs\                  device protocol writeups
       assets\  snapshots\    do not delete
       CATALOG.md             folder map + full revision timeline
-      RESUME-AFTER-REINSTALL.md   the why behind load-bearing decisions
-      NIGHT-LOG.md           unattended work, newest first
       PROJECT.md             this file
-      .claude\skills\night-shift\  the unattended-work skill
 
 ### The two script blocks in index.html
 
@@ -6755,8 +6752,7 @@ Eight steps, in order. Skipping any of them has cost a revision before.
 4. **Smoke** — as above.
 5. **Build** — `cd app && npm run dist` (NSIS + portable), or use the
    release workflow's Windows runner; verify both artifacts on the new release.
-6. **Docs** — CATALOG.md timeline, this file, RESUME if a rule changed,
-   NIGHT-LOG if the work was unattended.
+6. **Docs** — CATALOG.md timeline and this file.
 7. **Release** (since r159) — `node releases/build-notes.js` after the docs,
    so the new revision's notes include them; commit and push. The workflow
    `.github/workflows/publish-revisions.yml` then makes its dated commit, its
@@ -8017,7 +8013,7 @@ Honest list, checked against r107 rather than inherited.
 
 ## 11. Rules for unattended or autonomous work
 
-The `night-shift` skill encodes these. The short version:
+The short version:
 
 **Fair game** — bugs the audits report; bugs found while verifying something
 else; small bounded features already on the board; dead code and stale docs;

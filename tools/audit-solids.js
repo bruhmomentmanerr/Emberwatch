@@ -19,7 +19,8 @@
 //     are absent and anything sitting on a roof apex still reads as floating.
 //     That is what the last nine are; they are not defects.
 const fs = require('fs');
-const S = 'C:/Users/Patrick/AppData/Local/Temp/claude/D---KEEP-Emberwatch/84c6a425-253e-4e2a-a6a2-19d974ee84ca/scratchpad/plan/';
+// Usage: node tools/audit-solids.js <folder holding boxes.json and city-plan-r132b.json>
+const S = (process.argv[2] || '.').replace(/\/?$/, '/');
 const B = JSON.parse(fs.readFileSync(S + 'boxes.json', 'utf8'));
 const plan = JSON.parse(fs.readFileSync(S + 'city-plan-r132b.json', 'utf8'));
 
