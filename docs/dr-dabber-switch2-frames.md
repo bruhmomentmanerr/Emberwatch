@@ -307,7 +307,7 @@ varied, the other six fields shipped as constants — light mode 10, auto shut-o
 15, **unit 15 (Fahrenheit)**, haptics on, extend 0, brightness 50.
 
 Which means every preset press also wrote that one evening's settings over
-whatever the owner had since chosen, including flipping their temperature unit.
+whatever I had since chosen, including flipping my temperature unit.
 It looked correct for four revisions because the capture came from a device
 already in exactly that state, so the frame reproduced it perfectly.
 

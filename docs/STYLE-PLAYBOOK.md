@@ -4,7 +4,7 @@ Date: 2026-11-22 (after r180)
 Status: standing guide. Read it before any work that should look like the
 owner's references: a place, a character, an interior, a sky.
 
-This is everything learned from matching the Veilscar vista to the owner's
+This is everything learned from matching the Veilscar vista to my
 wizard reference over r176-r180 (score 29 to 59, every region of the frame
 measured), set against the whole style study I collected.
 
@@ -33,7 +33,7 @@ Read across every frame, the style is consistent enough to write down:
    surface is smooth-shaded and carries a painted texture (mottling, grain,
    streaks, moss). Flat shading reads as "unfinished game", never as the
    style. The kit's flat-shaded blocks under a tiled texture read as paving
-   or brick, which is what the owner rejected.
+   or brick, which is what I rejected.
 2. **One saturated light colour owns each scene.** Violet in the vista,
    cyan in the hooded wizard and the bridge, green in the tavern windows,
    warm amber at the tavern floor. Everything else is near-neutral and dark.
@@ -84,7 +84,7 @@ last one. Measure, and work in this order.
    on it.
 2. **The biggest bright and dark masses.** The left mountain (56 to 59.6)
    and the sky (its ΔE 21 to 9) moved more than any detail did.
-3. **The hero.** The owner's priority was the wizard; his rebuild mattered
+3. **The hero.** My priority was the wizard; his rebuild mattered
    to them more than any score. Do it early if they ask, but judge it in the
    framed shot.
 4. **Region by region**, worst first, by the audit.
@@ -105,7 +105,7 @@ reboot. Change at runtime and shoot each variant:
 Examples: `tools/probes/probe-orren-vista.js`; and the r177-r180 tuning probes
 described in PROJECT.md's §0 sections.
 
-### 2.4 Send the owner pictures
+### 2.4 Send me pictures
 
 They asked to see previews at every step, so they can redirect early. Send
 the reference beside the before and after, cropped to what changed.
@@ -304,7 +304,7 @@ Everything in the README's audit list, plus:
 7. When a change needs geometry, make or extend a Blender script, bake it,
    inline it, place it with `placeBakedLandmark` or `attachSculpt`. Keep its
    colliders apart from it.
-8. Send the owner the before and after beside the reference.
+8. Send me the before and after beside the reference.
 9. Ship it as a revision, with numbers read off runs in PROJECT.md §0.
 
 ### Interiors (the tavern frame, `hall-02-f00137.png`)
@@ -350,5 +350,5 @@ for the surfaces). The kit, for any room:
 
 PROJECT.md's §0 sections for r176 to r185 hold every measurement behind this
 guide: scores per step, the regions' ΔE, the rock's lightness and spread,
-diagnostics and boot times. The published writeup of the run is an artifact
-the owner holds (Veilscar Vista Match).
+diagnostics and boot times. The published writeup of the run is a separate page
+(Veilscar Vista Match).

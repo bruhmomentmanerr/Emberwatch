@@ -5,7 +5,7 @@ this safely: what it is, how it is built, what the conventions are, what has
 already gone wrong, and how to ship a change.
 
 Current: **r195 / 1.95.0**, sealed 2026-12-11 as "Feet on the ground": the
-residents move fluidly, as the owner asked: feet that stay planted, a step
+residents move fluidly, as I asked: feet that stay planted, a step
 with a stance and a swing, turns taken in an arc, walking eased in and out,
 a body that rises, rolls and leans with the step and heads that follow you
 (§0). Before it, **r194 / 1.94.0**, sealed 2026-12-11 as "A family behind every
@@ -72,7 +72,7 @@ closer to the reference. His hair fades into wisps, a violet glow sits on his
 back, and the staff's fork is a thick knotted branch round a violet crystal.
 The rock under him is baked in Blender, and the vista camera is reframed
 (§0a). Before it, **r176 / 1.76.0**, sealed 2026-11-17 as "The wizard remade": the
-Veilscar vista rebuilt after the owner's reference image. Orren is remade as
+Veilscar vista rebuilt after my reference image. Orren is remade as
 one smooth, textured Blender figure; the ruin is moved back and raised, with a
 crag and far peaks; and a place mood with colour transfer is fitted by a new
 match score (§0a). Before it, **r175 / 1.75.0**, sealed 2026-11-10 as "Fez and the connection deadline":
@@ -144,7 +144,7 @@ The reported physical-device connection hang still needs Windows verification.
 Before it, **r159 / 1.59.0**, sealed 2026-10-02 as "the people": every
 resident rebuilt from a kit of modelled, patterned parts — tartans, knit,
 striped stockings, painted faces, hats and hair — with a look of their own
-and knees in their legs, after the owner's PS2/Xbox-era RPG reference
+and knees in their legs, after my PS2/Xbox-era RPG reference
 videos (§0). Before it, r158 / 1.58.0 ("the last halls", §0i): the
 Drovers' Rest, the Lamplighters' Hall, Ferrier's Yard, the Pilgrim Shrine
 and the New Chapel fitted out — every hall in the city is furnished by
@@ -193,7 +193,7 @@ be living patch notes, not a snapshot.
 
 > **Active visual canon handoff (2026-09-25):** before beginning more city,
 > lighting, NPC, fixture, or map work, read this note as binding direction.
-> The owner supplied 47 reference frames across two edited sequences. They are
+> I supplied 47 reference frames across two edited sequences. They are
 > not a request to copy characters, dialogue boxes, social-media overlays,
 > watermarks, music labels, or exact copyrighted scenes. They are a visual
 > grammar for Vaneth: a sharp, inhabited, vertically layered moonlit world
@@ -389,7 +389,7 @@ be living patch notes, not a snapshot.
 
 ## 0. Start here — where the last session left off (2026-12-11, r195)
 
-**State: r195 / 1.95.0, "Feet on the ground".** Built on r194. The owner, on
+**State: r195 / 1.95.0, "Feet on the ground".** Built on r194. My note on
 r193: "more npc work after to make them far more realistic and less clunky,
 realistic is the wrong word but fluid like a ps2 game".
 
@@ -486,7 +486,7 @@ Measured on r195, the clock fair, the same walker, against r194:
   that was not measured on its own;
 - arm pops walking: 14 → 12.
 
-The clip the owner was sent (r194 beside r195, 60 frames at 20 fps, exposure
+The clip I was sent (r194 beside r195, 60 frames at 20 fps, exposure
 raised for the camera) is from this probe.
 
 ### Not done, and next
@@ -530,7 +530,7 @@ raised for the camera) is from this probe.
 
 **State: r194 / 1.94.0, "A family behind every door".** Built on r193. The
 owner asked for the to-do list to be worked from a random pick; the pick was
-the empty houses at night. Next on the owner's list, after this, is the
+the empty houses at night. Next on my list, after this, is the
 residents' movement: fluid, as a PS2-era game's people move (see the end of
 this section).
 
@@ -590,7 +590,7 @@ hours.
 
 ### Not done, and next
 
-- **Residents' movement, fluid as a PS2-era game's people** (the owner,
+- **Residents' movement, fluid as a PS2-era game's people** (me,
   2026-12-01): walk cycles that blend instead of snapping, easing in and out
   of a walk, turning in arcs rather than on the spot, weight shifts and head
   turns when standing, sitting and rising as motions, feet that do not slide.
@@ -632,7 +632,7 @@ hours.
 
 ## 0a. r193 — where the session before that left off (2026-12-01)
 
-**State: r193 / 1.93.0, "Every door walked".** Built on r192. The owner asked
+**State: r193 / 1.93.0, "Every door walked".** Built on r192. I asked
 for every one of the thousand-odd doors to be gone through. Walking each room
 by hand would take most of a day at the harness's frame rate, so the game
 checks its own rooms and the walk is done on a sample.
@@ -731,7 +731,7 @@ from the door now goes 2 m in cell-926, 3.6 m in cell-1, 2 m in cell-32 and
 
 ## 0a. r192 — where the session before that left off (2026-12-01)
 
-**State: r192 / 1.92.0, "Somebody home".** Built on r191. The owner asked to
+**State: r192 / 1.92.0, "Somebody home".** Built on r191. I asked to
 continue the overhaul with households first, then a sweep of every door
 (the sweep, and the fixes it called for, are r193).
 
@@ -796,7 +796,7 @@ sit out the ember watch.
 ## 0a. r191 — where the session before that left off (2026-11-24)
 
 **State: r191 / 1.91.0, "Heavy furniture".** Built on r190, the second half
-of the interiors follow-up the owner asked for: the furniture's own forms.
+of the interiors follow-up I asked for: the furniture's own forms.
 
 ### What was tried first, and dropped
 
@@ -868,7 +868,7 @@ the scripts reproduce exactly. The eight models grew 24 KB between them
 
 ## 0a. r190 — where the session before that left off (2026-11-24)
 
-**State: r190 / 1.90.0, "A lamp on the table".** Built on r189. The owner
+**State: r190 / 1.90.0, "A lamp on the table".** Built on r189. I
 asked for the interiors follow-up: the homes dark away from the hearth, and
 the furniture's own forms (r191).
 
@@ -926,8 +926,8 @@ lit: the hearth, the fill and the lantern.
 ## 0a. r189 — where the session before that left off (2026-11-23)
 
 **State: r189 / 1.89.0, "The trades heard".** Built on r188, the last of the
-four the owner asked for (doors, clutter, people, sound). Interiors are to be
-followed up next, at the owner's word.
+four I asked for (doors, clutter, people, sound). Interiors are to be
+followed up next, at my word.
 
 ### What was wrong
 
@@ -963,7 +963,7 @@ and one-shot strikes built on the spot), all synthesised:
 
 ### Not done, and next
 
-- **Interiors**, at the owner's word: their follow-up comes next. The list
+- **Interiors**, at my word: their follow-up comes next. The list
   from r185 still holds for them: homes dark away from the hearth, the
   furniture's own forms.
 - **Few households.** r188's householders reach 33 residents in 30 cells.
@@ -1005,7 +1005,7 @@ and one-shot strikes built on the spot), all synthesised:
 ## 0a. r188 — where the session before that left off (2026-11-23)
 
 **State: r188 / 1.88.0, "At home after dark".** Built on r187, the third of
-the four the owner asked for (doors, clutter, people, sound).
+the four I asked for (doors, clutter, people, sound).
 
 ### What was wrong
 
@@ -1079,7 +1079,7 @@ hour.
 ## 0a. r187 — where the session before that left off (2026-11-23)
 
 **State: r187 / 1.87.0, "The business of the street".** Built on r186, the
-second of the four the owner asked for (doors, clutter, people, sound).
+second of the four I asked for (doors, clutter, people, sound).
 
 ### What was wrong
 
@@ -1164,7 +1164,7 @@ a trade.
 
 ## 0a. r186 — where the session before that left off (2026-11-23)
 
-**State: r186 / 1.86.0, "Every door opens".** Built on r185. The owner asked
+**State: r186 / 1.86.0, "Every door opens".** Built on r185. I asked
 for the first four items of the remaining list: every door opens, clutter
 where work happens, people using the place, and more sound, one revision
 each, interiors to follow up after. This is the first.
@@ -1303,7 +1303,7 @@ peak (lightness 29 against 34, a\* 9.6 against 16).
 - **The sky** (10.3) is now the vista's worst region, raised by the
   aureole's spread. **The wizard** (8.7) is less violet than the
   reference's (a\* 10 against 14, b\* −15 against −23).
-- The owner asked for a list of what remains after this run; it is in the
+- I asked for a list of what remains after this run; it is in the
   session's report, and the open items are in each section's "Not done".
 
 ### Validation
@@ -1446,7 +1446,7 @@ inside.
 
 ## 0a. r182 — where the session before that left off (2026-11-22)
 
-**State: r182 / 1.82.0, "Glass in every hall".** Built on r181. The owner
+**State: r182 / 1.82.0, "Glass in every hall".** Built on r181. I
 asked for the backlog to be worked through and then a list of what remains.
 This is the first of that run: r181's list said the taverns showed the
 street warm rectangles, and the other ten halls were still plank boxes.
@@ -1547,12 +1547,12 @@ street warm rectangles, and the other ten halls were still plank boxes.
 
 ## 0a. r181 — where the session before that left off (2026-11-22)
 
-**State: r181 / 1.81.0, "The green glass".** Built on r180. The owner asked
+**State: r181 / 1.81.0, "The green glass".** Built on r180. I asked
 for the style study to be written up for other agents (done before this
 revision: `docs/STYLE-PLAYBOOK.md` and the `style-match` skill), and then
 for a return to the main game. This is the first revision of that return:
 the city programme (§6) starts with its interiors, and the interiors start
-with the five taverns, styled after the owner's tavern frame
+with the five taverns, styled after my tavern frame
 (`tools/video-frames/reference/hall-02-f00137.png`).
 
 ### What was wrong
@@ -1653,7 +1653,7 @@ warm lanterns that light only what is near them.
 
 ## 0a. r180 — where the session before that left off (2026-11-21)
 
-**State: r180 / 1.80.0, "The valley in mist".** Built on r179. The owner
+**State: r180 / 1.80.0, "The valley in mist".** Built on r179. I
 asked for an audit and for the photo match, "especially the landscape", to
 be brought up to par, then a full writeup, and then a return to the main
 game. This is the last revision of the Veilscar matching run for now; the
@@ -1728,7 +1728,7 @@ deal:
   darker sky.
 - **The castle's place** (on the cliff's edge in the reference) and **the
   cliff's shape** (a tall mass under it) are as r178 left them.
-- The owner's next direction is the main game. The city programme (§6, "The
+- My next direction is the main game. The city programme (§6, "The
   city programme") is the standing plan for it.
 
 ### Validation
@@ -1768,7 +1768,7 @@ deal:
 ## 0a. r179 — where the session before that left off (2026-11-20)
 
 **State: r179 / 1.79.0, "The mountain at his shoulder".** Built on r178.
-The owner came back to say the work was not finished, so this picks up the
+I came back to say the work was not finished, so this picks up the
 list r178 left. The first item done is the left of the frame: the
 reference (`tools/video-frames/reference/wizard-vista.jpg`) has a lit grey
 mountain rising behind the wizard's hat, where ours had small dark spires.
@@ -1854,7 +1854,7 @@ the reference's frame.
 ## 0a. r178 — where the session before that left off (2026-11-17)
 
 **State: r178 / 1.78.0, "The ruin on the cliff".** Built on r177, the same
-day, in the same session. The wizard came first, as the owner asked (r176,
+day, in the same session. The wizard came first, as I asked (r176,
 r177). This revision turns to what stands across the valley from him in
 their reference (`tools/video-frames/reference/wizard-vista.jpg`): the castle
 and its cliff. Every step was photographed beside the reference, through the
@@ -1952,7 +1952,7 @@ it as such. The work was judged on the photographs.
 ## 0a. r177 — where the session before that left off (2026-11-17)
 
 **State: r177 / 1.77.0, "The wizard's glow".** Built on r176, released
-earlier the same day. It is the same session, still after the owner's
+earlier the same day. It is the same session, still after my
 reference image (`tools/video-frames/reference/wizard-vista.jpg`), Orren
 first, as they asked. Every change below was looked at in the game beside
 the reference, close up, before it stayed.
@@ -2083,7 +2083,7 @@ bottom-right corner in the vista was read off both images:
 ## 0a. r176 — where the session before that left off (2026-11-17)
 
 **State: r176 / 1.76.0, "The wizard remade".** Built on r175 as published on
-GitHub `main`. The owner's goal for this session was to make the Veilscar ruin
+GitHub `main`. My goal for this session was to make the Veilscar ruin
 vista match their reference image "shot-for-shot". The reference is
 `tools/video-frames/reference/wizard-vista.jpg`: a robed wizard on a rock, seen
 from behind, with a castle above waterfalls under a violet sky. They set the
@@ -2171,14 +2171,14 @@ another. Do not compare unheld runs.
   - real far peaks in place of the generic ring;
   - mist at the falls;
   - baked textures on the crag and cliff (`_bake.py` is the start of that).
-- **A generated hero model.** The owner asked which text-to-3D and
+- **A generated hero model.** I asked which text-to-3D and
   text-to-image services could be wired in. The recommendation:
   - fal.ai, one key for Hunyuan3D, Tripo and TRELLIS;
   - Meshy or Tripo for auto-rigging;
   - Rodin for hero quality;
   - or generate by hand on any of their websites and push the `.glb`.
 
-  This environment's network blocks those hosts. Once the owner picks one, a
+  This environment's network blocks those hosts. Once I pick one, a
   credential is requested for its host and the host is allowed. Nothing was
   generated this session.
 - **Orren is a rest pose.** He has no rig and no animation, and his hand does
@@ -2271,12 +2271,12 @@ performed by the Windows release workflow after the push.
 Between r173 and this session ten commits by Muse landed on `main`,
 unreleased: new resident roles and poses, slimmer limbs, props that no
 longer clip the hands, a weathering pass over the environment tiles, and a
-read-only Bluetooth diagnostic page for the 2025 Proxy. The owner asked what
+read-only Bluetooth diagnostic page for the 2025 Proxy. I asked what
 was wrong with them, then: "fix them and ship it as r174, use blender
 workflow where applicable. make it look nice and polished." r174 is Muse's
 work and the fixes to it, released together.
 
-**Next:** the owner's look, and the **Peak test** of r172's connect sequence
+**Next:** my look, and the **Peak test** of r172's connect sequence
 (still owed). Then the ruin vista's land (r173's §0a). Seen in this
 session's shots and not fixed: a hood's inner edge shows as a pale
 sawtooth on the kit's hooded figures; Dunna wears glasses she was not
@@ -2350,11 +2350,11 @@ given (her look leaves them to chance).
 ## 0a. r173 — where the session before that left off (2026-10-06)
 
 **State: r173 / 1.73.0, sealed 2026-10-06 ("The wizard and the lens").**
-The owner asked what was holding the ruin vista back from matching the
+I asked what was holding the ruin vista back from matching the
 reference to a tee, then said "continue". The walkthrough's order: the lens,
 then Orren, then the land's scale. r173 does the first two.
 
-**Next:** the owner's look, and the **Peak test** of r172's connect sequence
+**Next:** my look, and the **Peak test** of r172's connect sequence
 (still owed). For the ruin vista what remains is the land: in the reference
 the cliff towers over the viewer's rock and the valley below is green, with
 a river; ours is a 15 m cliff and a dark valley. A taller cliff means the
@@ -2438,7 +2438,7 @@ the game draws. Not confirmed.
 ## 0a. r172 — where the session before that left off (2026-10-06)
 
 **State: r172 / 1.72.0, sealed 2026-10-06 ("The ruin and the falls").**
-Two things. The owner, of the lower town: "thats fire, keep building", and
+Two things. My note on the lower town: "thats fire, keep building", and
 the ruin with its waterfalls was the next vista furthest from its frame: a
 wizard on a rock, the crystal on his staff lit, watching a ruined castle on
 a cliff with water coming down its face into a misted valley, conifers
@@ -2446,9 +2446,9 @@ about it and the moon above. Then: "whats holding you back from matching
 the screenshot to a tee, walk me through it", and "reexamine the original
 sources for puffco connectivity, maybe app updates need to be factored".
 
-**Next:** the owner's look at the ruin, and the **Peak test**, now of r172's
+**Next:** my look at the ruin, and the **Peak test**, now of r172's
 connect sequence (below). For the vista, in the order the walkthrough gave
-the owner: the lens (a vista photographed at about 50° where the game sees
+my note: the lens (a vista photographed at about 50° where the game sees
 107° across; the castle and falls come up to the reference's size), then
 Orren (his hat brim is a wide bright lavender disc where the reference's is
 narrow and dark, his hair is short where the reference's is long and white
@@ -2478,7 +2478,7 @@ drape when its wearer sits.
   QuickPuff) both found that a Peak sends no reply to a command that
   arrives before both its reply and event notifications are live. Ours
   subscribed the event channel after the limits request: the limits went
-  unanswered and so did everything after them, which is what the owner's
+  unanswered and so did everything after them, which is what my
   Plasma did (r161, r164, r167 all chased it as a bonding problem).
 
 ### What r172 does
@@ -2564,7 +2564,7 @@ drape when its wearer sits.
 - Variants 6/6 built, 6/6 booted. Bluetooth smoke passed, r172 in its
   diagnostics.
 - **Not verified: a real Peak.** The mock is built from other people's
-  findings, not from this Peak. The owner's test says whether the order was
+  findings, not from this Peak. My test says whether the order was
   the cause.
 
 ### Seen once, not explained
@@ -2581,11 +2581,11 @@ If it turns up again, note the watch and what was on screen.
 **State: r171 / 1.71.0, sealed 2026-10-05 ("The lower town").** The
 owner: "start the vista". Nothing in the project went by that name; the
 nine named vista captures were shot and set against the reference frames,
-and the owner chose the lower-town overlook: the frame of a hooded archer on
+and I chose the lower-town overlook: the frame of a hooded archer on
 a crag above a packed lower town of tiled roofs and lit windows, a tower on
 a hill beyond.
 
-**Next:** the owner's look at the overlook. The ruin with its waterfalls and
+**Next:** my look at the overlook. The ruin with its waterfalls and
 the castle over the river bridge were the other two vistas furthest from
 their frames. Still open on the residents: rigid joints, sleeve and trouser
 wrinkles, a skirt that does not drape when its wearer sits. The Peak test of
@@ -2661,7 +2661,7 @@ owner, on r169: "continue working on it". Next on the residents after the
 faces were the clothes: smooth tubes and cones, where the reference frames'
 are loose and folded.
 
-**Next:** the owner's look at the clothes and the faces. Still open: rigid
+**Next:** my look at the clothes and the faces. Still open: rigid
 joints (an arm is one piece, a knee is two tubes meeting), long sleeves and
 trousers without wrinkles, and a skirt that does not drape when its wearer
 sits. The Peak test of r167 is still owed.
@@ -2742,7 +2742,7 @@ on top of the … shape. You could do as much work as you want on … making a
 nose bridge defined, but it doesn't really matter if … the eyes that
 you're going to put on it are like stickers compared."
 
-**Next:** the owner's look at the faces. Still open on the residents: rigid
+**Next:** my look at the faces. Still open on the residents: rigid
 joints, and clothes that are smooth tubes where the references' are loose
 and folded. The Peak test of r167 is still owed.
 
@@ -2822,10 +2822,10 @@ kept.
 
 ## 0a. r168 — where the session before that left off (2026-10-03)
 
-**State: r168 / 1.68.0, sealed 2026-10-03 ("Proportions").** The owner,
+**State: r168 / 1.68.0, sealed 2026-10-03 ("Proportions").** I,
 on r167: "continue, still stocky and skinny".
 
-**Next:** the owner's look at the residents. Still open: rigid joints, and
+**Next:** my look at the residents. Still open: rigid joints, and
 clothes that are smooth tubes where the references' are loose and folded
 (§0b). The Peak test of r167 is still owed (§0a).
 
@@ -2885,7 +2885,7 @@ report from the desktop app (the bond read failed with "Connection already
 in progress.", no pairing prompt in the log) and "it wont even open the
 chrome bluetooth menu anymore".
 
-**Next:** the owner's Peak test of r167, in Chrome and in the desktop app,
+**Next:** my Peak test of r167, in Chrome and in the desktop app,
 and the status report's "last connection" log if it fails. If Windows
 still reports a pairing in progress: pair the Peak once in Windows
 Settings (Bluetooth & devices, Add device) while it flashes blue. Then the
@@ -2925,7 +2925,7 @@ residents (§0a lists what is still open).
 
 The Rain Oath knight was the r141 Blender statue: a low-poly figure in one
 flat blue with a stick for a sword. He is now built from the kit
-(`npcBuildKnight`, in "what they carry"), after the owner's reference
+(`npcBuildKnight`, in "what they carry"), after my reference
 frame: kneeling on one knee, both gauntlets on a greatsword driven into
 the stone, its guard at his helm and its blade burning blue (a canvas of
 branching veins as its emissive map, and a blue lamp before him); a great
@@ -2965,7 +2965,7 @@ taller with a wider brim, as the reference's.
 owner, on r165: "do you see what i mean? they're all very skinny and weird
 and disproportionate, and the faces gotta be reworked".
 
-**Next:** the owner's look. Still open on the residents: rigid joints (§0d),
+**Next:** my look. Still open on the residents: rigid joints (§0d),
 and clothes that are painted tubes where the references' are loose and
 folded. The Plasma test of r164's pairing fix is still owed.
 
@@ -3024,10 +3024,10 @@ r166 against 1,208 ms on r165, same session.
 
 ## 0b. r165 — where the session before that left off (2026-10-03)
 
-**State: r165 / 1.65.0, sealed 2026-10-03 ("Facing out").** The owner, on
+**State: r165 / 1.65.0, sealed 2026-10-03 ("Facing out").** My note on
 r164: "loads better now, push some more npc fixes".
 
-**Next:** the owner's look at the residents; the Plasma test of r164's
+**Next:** my look at the residents; the Plasma test of r164's
 pairing fix is still owed. The residents' joints are still rigid pieces
 (§0d says what a continuous body would take).
 
@@ -3089,7 +3089,7 @@ a session only).
 
 ## 0c. r164 — where the session before that left off (2026-10-02)
 
-**State: r164 / 1.64.0, sealed 2026-10-02 ("Windows pairing").** The owner
+**State: r164 / 1.64.0, sealed 2026-10-02 ("Windows pairing").** I
 tested r163 in the portable exe on their RTX 4060 machine: the load "has
 definitely improved", the Bluetooth filter works (the Peak was listed), and
 the Peak Pro Plasma still would not connect: first "The Peak dropped the
@@ -3098,11 +3098,11 @@ not be registering the bond" and "Peak Pro did not answer the limits
 request". They also said "under no circumstance should my forty sixty take
 that long to load a browser game".
 
-**Next:** the owner's test of r164 on the Plasma, in the desktop app (setup
+**Next:** my test of r164 on the Plasma, in the desktop app (setup
 or portable exe). Windows should now ask "Pair with Peak Pro?"; answer Pair.
 If it still fails, the status report ("copy status" in the Puffco panel)
 now ends with the connection's own log, step by step; that log is what to
-read. Then the residents (§0d) and the load line from the owner's machine.
+read. Then the residents (§0d) and the load line from my machine.
 
 ### Why the Peak never bonded in the desktop app
 
@@ -3117,7 +3117,7 @@ display name in Unicode isolation marks, and Electron's
 (Chromium main, Electron main). So every real pairing request got
 `{confirmed: false}` without a dialog, Windows never bonded, and a Peak new
 to this computer accepted the connection and then ignored every Lorax
-request. The owner's older Peak only ever worked because Windows had bonded
+request. My older Peak only ever worked because Windows had bonded
 it long before. The pairing test had the same wrong assumption built in (it
 passed the chooser's id as `deviceId`), so it passed.
 
@@ -3148,7 +3148,7 @@ r164:
 
 ### On the load
 
-The owner's word, "under no circumstance should my forty sixty take that
+My word, "under no circumstance should my forty sixty take that
 long to load a browser game", stands as the target. What is left and known
 is in §0d: the residents' build, the mask atlas, and the unlit programs
 compiled once per light tier. The load line in the menu (r163) on the
@@ -3173,15 +3173,15 @@ owner's machine is the next number to read.
 
 ## 0d. r163 — where the session before that left off (2026-10-02)
 
-**State: r163 / 1.63.0, sealed 2026-10-02 ("Modelled masses").** The owner,
+**State: r163 / 1.63.0, sealed 2026-10-02 ("Modelled masses").** I,
 on r162: "the html file takes forever to load as well" and "start pushing
 that npc work" — the residents, which "still sort of look like geometric. I
 would like to just have them as like modeled masses or something".
 
-**Next:** the owner's look at the residents, and the load line from their
+**Next:** my look at the residents, and the load line from my
 own machine (menu → Display, under fullscreen; also in the console). Then,
 for the residents, one of the two things below that this revision did not
-do, whichever the owner's eye says matters more.
+do, whichever my eye says matters more.
 
 ### The residents, as masses
 
@@ -3225,7 +3225,7 @@ here, not started: one continuous body per resident bent by its pivots in
 the shader (each resident's pivot matrices in a texture the resident batch
 reads, two-bone blending at shoulders, hips and knees), which is what
 "modelled masses" most literally means; or heavier stylisation of the
-pieces themselves. The owner's look decides.
+pieces themselves. My look decides.
 
 ### The load
 
@@ -3245,7 +3245,7 @@ with the fuller figures and modelled props included.
 menu under Display ("loaded in … s · page · world · people · lamps · first
 frame"), the same in the console, and `EMBER.diagnostics().world.loadTimes`.
 One harness boot read "loaded in 9.0 s · page 0.5 · world 3.1 · people 2.7 ·
-lamps 0.5 · first frame 2.2". The owner's minute was never seen here; this
+lamps 0.5 · first frame 2.2". My minute was never seen here; this
 line is how it will be.
 
 Found and not fixed, for the next session that touches load: this three.js
@@ -3270,13 +3270,13 @@ is a Direct3D compile. The clean fix is a patch applied by
 
 ## 0e. r162 — where the session before that left off (2026-10-02)
 
-**State: r162 / 1.62.0, sealed 2026-10-02 ("Load time").** The owner, on
+**State: r162 / 1.62.0, sealed 2026-10-02 ("Load time").** My note on
 r161: "why does it take a full minute to load? this isn't fallout 4". Also,
 on the residents: "I do like the direction we're going with the NPCs, but
 they still sort of look like geometric. I would like to just have them as
 like modeled masses or something" — noted for after this, not started.
 
-**Next:** the owner's launch on Windows, and the Plasma test from r161. Then
+**Next:** my launch on Windows, and the Plasma test from r161. Then
 the residents as modelled masses rather than assembled shapes.
 
 ### Where the minute went
@@ -3320,13 +3320,13 @@ every launch (r161 §0f); the setup `.exe` does not.
 
 ## 0f. r161 — where the session before that left off (2026-10-02)
 
-**State: r161 / 1.61.0, sealed 2026-10-02 ("Peak Pro Plasma").** The owner,
+**State: r161 / 1.61.0, sealed 2026-10-02 ("Peak Pro Plasma").** I,
 on r160: "it still will not connect … lorax connection times out every
 single time", on a Peak Pro Plasma bought recently, and asked whether the
 code only connects to the original Peak Pro; also for Bluetooth filtering
 ("I don't need to see TVs and stuff"), and about long load times.
 
-**Next:** the owner's test on the Plasma, desktop app and Chrome both. If it
+**Next:** my test on the Plasma, desktop app and Chrome both. If it
 still times out, the error now names the request the Peak did not answer;
 that is where to look.
 
@@ -3334,12 +3334,12 @@ that is where to look.
 
 A Peak that has never bonded with the computer accepts the connection, the
 version read and the reply subscription, then never answers a Lorax request.
-The connect flow (written against the owner's older Peak, bonded with this
+The connect flow (written against my older Peak, bonded with this
 computer long before) deliberately did not read anything that would start a
 bond — "Do not read PUP … either action can make the device buzz and
 re-enter pairing mode repeatedly" — so on the new Plasma the setup request
 and then the access-seed request went unanswered, and the seed's 5 s timeout
-was the error the owner saw every time. puff.social, whose Lorax client this
+was the error I saw every time. puff.social, whose Lorax client this
 one follows, reads the PUP app version (or, without PUP, the SiLabs version)
 before anything else, commented "This triggers pairing on lorax", then asks
 for the limits (`GET_LIMITS`, 0x02) before the access seed. r161 does the
@@ -3349,7 +3349,7 @@ which request it was. Nothing written to the device changed.
 
 Shown with a simulated Peak in the harness that ignores every request until
 its PUP version has been read: on r160 the setup request and the seed went
-unanswered (the owner's failure); on r161 the bond read came first and the
+unanswered (my failure); on r161 the bond read came first and the
 limits, setup, seed and unlock requests all followed. That proves the order,
 not the device: the simulation is built on what puff.social does, and no
 Plasma was available here.
@@ -3388,7 +3388,7 @@ setup `.exe` is the one to use day to day. Not measured on Windows.
 
 ## 0g. r160 — where the session before that left off (2026-10-02)
 
-**State: r160 / 1.60.0, sealed 2026-10-02 ("Bluetooth pairing").** The owner
+**State: r160 / 1.60.0, sealed 2026-10-02 ("Bluetooth pairing").** I
 reported that the desktop Bluetooth connection hangs while the local HTML
 connects in Chrome. This revision implements the missing pairing handler
 and corrects the inaccurate documentation about `file://`.
@@ -3412,7 +3412,7 @@ itself. The renderer's BLE commands and device-write paths are unchanged.
 ### Documentation and release
 
 Chrome can use Web Bluetooth from a local HTML file on supported systems;
-the owner already does. The README, catalog, architecture/handoff docs,
+I already does. The README, catalog, architecture/handoff docs,
 main-process comments and harness comments now say this accurately. The
 release-note generator corrects the same false claim in every release's
 "Play it" text. The desktop app's stable origin, fetch/CORS support and
@@ -3457,7 +3457,7 @@ resolved. The next city/NPC work remains the r159 handoff below.
 
 ## 0h. r159 — where the session before that left off (2026-10-02)
 
-**State: r159 / 1.59.0, sealed 2026-10-02 ("the people").** The owner
+**State: r159 / 1.59.0, sealed 2026-10-02 ("the people").** I
 sent two reference videos (AI video, "think of ps2/xbox era rpg … if you
 want to copy, copy") and asked for the residents to look "less like
 planned/generated geometry and more unique per npc". r159 rebuilds every
@@ -3593,7 +3593,7 @@ files stay, as history).
 
 ### Every revision released
 
-After the seal the owner asked for every revision to be published as a
+After the seal I asked for every revision to be published as a
 downloadable GitHub version with its commits and patch notes, and for a
 project overview.
 
@@ -3610,7 +3610,7 @@ project overview.
   that neither gives are placed between their neighbours.
 - `releases/publish.js`, run by `.github/workflows/publish-revisions.yml` on
   GitHub, gives every revision a commit of its own — the game file and its
-  notes, the one before as its parent, the owner as author, dated on the
+  notes, the one before as its parent, me as author, dated on the
   revision's day — a tag on it, and a release with the game file attached.
   The repository's history begins at r139, so for the revisions before it
   these are the only commits there are; comparing two tags shows what changed.
@@ -3650,7 +3650,7 @@ standard profile's seed) unless it says otherwise.
 - The posed figures from their canon captures and from four sides; the knoll
   pair moved further in twice after looking.
 - Not run: the runtime audit and the canon captures. Both were started on
-  the sealed file and stopped when the owner asked for the work to be
+  the sealed file and stopped when I asked for the work to be
   pushed. The smoke run's own diagnostics (below) are what there is: no
   error, 374 villagers, road obstructions in the carriageway 0.
 - Variants 6/6 built, 6/6 booted. Smoke: game booted, WebGL, bridge,
@@ -5227,7 +5227,7 @@ and the ones with a climb have a walk proof (`tools/probes/probe-walk.js`) run
 in the harness. Three places beyond the seven were added the same way. The
 r138 map-spine stand-ins they replace are gone.
 
-**Next, in the owner's order:** the city itself — "continue and fix the city
+**Next, in my order:** the city itself — "continue and fix the city
 rebuild". The places are outside or on the edge of it; the inner city still
 has the wide empty streets, the bare market and the plain house fronts the
 r142 walkaround showed. See "What is still open" at the end of this section.
@@ -5385,7 +5385,7 @@ seed) unless it says otherwise.
   market, plain house fronts, back walls facing lanes.
 - The Rain Oath and the Skywatch knoll have captures but no walk proof.
 - The Windows installers were not built: the container this was done in has
-  no Windows toolchain. `cd app && npm run dist` on the owner's machine.
+  no Windows toolchain. `cd app && npm run dist` on my machine.
 - `plan-city.js`'s lane width (above).
 
 ---
@@ -5452,7 +5452,7 @@ reads as a party hat. For anything visual, go stand where the camera stands.**
 
 ## 0z. r141 — where the session before that left off (2026-09-27)
 
-**State: r141 / 1.41.0, sealed 2026-09-27.** The owner sent a screenshot of
+**State: r141 / 1.41.0, sealed 2026-09-27.** I sent a screenshot of
 the rain-oath knight and said, plainly: "in your screenshot alone, I'm seeing
 nonsense in the road. I really want to get rid of all the BS nonsense that we
 see in the road." That one sentence took most of a session to run down,
@@ -5510,7 +5510,7 @@ the thing you're looking for is thinner than your test's resolution.**
 
 ## 0a. r135 — where the session before that left off (2026-09-23)
 
-**State: r135 / 1.35.0, sealed 2026-09-23.** The owner went AFK in the market
+**State: r135 / 1.35.0, sealed 2026-09-23.** I went AFK in the market
 and came back unable to move: the crowd had closed around them. They also
 asked, reasonably, whether changes were landing at all, because the Great Hall
 looked exactly as it always had. **Both the live file and the packaged
@@ -5572,7 +5572,7 @@ Verified: `inRoad` 0, `roadOverlaps` 0, `blockedAnchors` 0, doors clear,
 gates 0 broken, `errors` empty, no unreachable interactions, 342 residents.
 Audits B 0 / C 0 / dead 0, 6/6 variants, smoke clean.
 
-**The camp (r0 barebones).** GPT is starting a city rebuild, and the owner
+**The camp (r0 barebones).** GPT is starting a city rebuild, and me
 asked for a small camp on the **barebones variant** first, with textures that
 make sense — somewhere to get the look right before it is scaled up. Done, and
 what it taught is mostly about materials:
@@ -5609,7 +5609,7 @@ are still there.
 
 ## 0b. r134 — where the session before that left off (2026-09-22)
 
-**State: r134 / 1.34.0, sealed 2026-09-22.** The owner's correction on r133
+**State: r134 / 1.34.0, sealed 2026-09-22.** My correction on r133
 was exact and worth keeping in front of whoever reads this next:
 *"no the npcs look weird, you're thinking functionally i'm thinking
 aesthetically, thicken the market for sure."* r133 had proved the residents
@@ -5677,7 +5677,7 @@ Verified: `inRoad` 0, `roadOverlaps` 0, `blockedAnchors` 0, doors clear, gates
 dead 0, 6/6 variants, smoke clean.
 
 **Still open:** the face itself is still two dots and a line, and hands are
-still round mittens on straight arms — the next aesthetic pass, if the owner
+still round mittens on straight arms — the next aesthetic pass, if me
 wants one, is faces and arm rest poses. The seeded walk-in-home roll and the
 world-seed UI wording remain open from r132.
 
@@ -5685,7 +5685,7 @@ world-seed UI wording remain open from r132.
 
 ## 0c. r133 — and before that (2026-09-22)
 
-**State: r133 / 1.33.0, sealed 2026-09-22.** The owner asked for a walk round
+**State: r133 / 1.33.0, sealed 2026-09-22.** I asked for a walk round
 the city to find "nonsensical clutter and broken npcs" and fix them. Both
 halves were done by measurement as well as by eye, and the headline is that
 **most of what was looked for was not there, and the one thing that was there
@@ -5709,7 +5709,7 @@ geometry audit.**
   0.75 out with its top at 2.425 — short of the arm horizontally *and* clear
   of it vertically. They never touched, on every shopfront in the city, at eye
   level. The arm is now 1.5 long and set proud, and the board meets it.
-- **"The lightbar."** The owner reported this one by name revisions ago. It is
+- **"The lightbar."** I reported this one by name revisions ago. It is
   the Cinder and Keg's bar light: 3.55 m of amber at y 2.45 with a metre of
   clear air beneath it and nothing above. It now hangs off the ceiling beams.
   The Westwall Refuge's tool shelf was the same fault and now stands on two
@@ -5755,14 +5755,14 @@ positives**, roof lanterns sitting on roof apexes (see §6 for why).
 31 m plaza, averaging 11.1, with 49 of 287 outdoor residents having it on
 their round. It reads empty for somewhere the ward text calls "a dozen
 overlapping conversations". Raising it is an authoring decision, not a bug
-fix, so it is left for the owner to call. The seeded walk-in-home roll and the
+fix, so it is left for me to call. The seeded walk-in-home roll and the
 world-seed UI wording are also still open; see below.
 
 ---
 
 ## 0c. r132 — and before that (2026-09-22)
 
-**State: r132 / 1.32.0, sealed 2026-09-22.** The owner's instruction was
+**State: r132 / 1.32.0, sealed 2026-09-22.** My instruction was
 *"alright fix roads"*, meaning the road skeleton, which the Blender top-down
 had shown to be a survey drawing: two dead-straight cardinal avenues and a
 symmetric ±42/±124 lattice. Roads now bend. Both cardinals and all eight
@@ -5809,7 +5809,7 @@ was regenerated against the final network: **1,801 lots** (1,331 frontages +
 470 interiors, up from 1,699), 63 lane segments, 143 shops. Audits A 67 /
 B 0 / C 0 / dead 0; 6/6 variants built and 6/6 check.
 
-**Two things left open, deliberately, for the owner to call:**
+**Two things left open, deliberately, for me to call:**
 
 - **The city still moves with the seed in one place.** Which lots become
   walk-in homes is still a seeded roll, so `doors` came out 151 / 169 / 201 on
@@ -5821,7 +5821,7 @@ B 0 / C 0 / dead 0; 6/6 variants built and 6/6 check.
   game builds, which is a call worth making deliberately rather than in
   passing. `furnishHome`/`furnishShop`'s room mirroring was the same class of
   bug and **is** fixed here — it now uses `planHash`.
-- **The world-seed UI still claims more than it does.** The owner already
+- **The world-seed UI still claims more than it does.** I already
   asked about this: *"if the generator is gone why is the world seed thing
   still there?"* Checked rather than assumed — `WORLD_SEED` is **not** dead. It
   still drives terrain, the wilderness, plant life, resident naming and home
@@ -5834,7 +5834,7 @@ B 0 / C 0 / dead 0; 6/6 variants built and 6/6 check.
 
 ## 0c. Where the session before that left off (2026-09-21)
 
-**State:** r125 / 1.24.0, sealed 2026-09-21. **The owner asked to stop
+**State:** r125 / 1.24.0, sealed 2026-09-21. **I asked to stop
 generating the city and start polishing one fixed map** — after several rounds
 of "still finding roads to nowhere," "some interiors [have] zero logic," "the
 seed system is outdated," they said plainly: *"Scrap the generator and work on
@@ -5844,7 +5844,7 @@ city's 1,325 houses and shops stands — width, depth, storeys, wall material,
 accent colour and whether a lot became a shop — used to be a live random walk
 down every street, one worldRandom() roll after another, in order. Change
 anything upstream and the whole city downstream reshuffled: exactly the bug
-class the owner kept running into (a street light lands on a doorstep, a shop
+class I kept running into (a street light lands on a doorstep, a shop
 loses its bell, a road stub with nothing at the end). That walk has been run
 once, its exact output captured as a fixed table (`CITY_LOTS_BUILT`,
 `CITY_LOTS_VACANT`), and `innerInfill()` now replays the table instead of
@@ -5861,7 +5861,7 @@ real save" below): resident naming and home assignment, the wilderness sites,
 plant life, city clutter, and the roads/walls/districts themselves. Baking
 those is the natural next phase, not done here.
 
-**r126 finishes what r125 started.** The owner's follow-up, verbatim: *"I
+**r126 finishes what r125 started.** My follow-up, verbatim: *"I
 don't even want any part generated. I just want you to fix what I
 screenshotted and hand make the map to be the best it could possibly be."*
 r125 baked the single biggest system — 1,325 houses and shops. r126 baked the
@@ -5930,7 +5930,7 @@ below the chest rather than covering both arms. Verified with the Jarek close-
 up added to `probe-npc-look.js`; parser, DOM and dead-code checks pass. This
 does not change r128's city or interior work.
 
-**r127: the owner's first two screenshots, fixed.** Same instruction as r126,
+**r127: my first two screenshots, fixed.** Same instruction as r126,
 the other half of it: *"fix what I screenshotted."* Two things, reproduced
 first, then fixed, then re-photographed to prove it:
 
@@ -6017,11 +6017,11 @@ r125 has been packaged as a new installer (1.24.0, setup and portable).
 | r118 | **past the wall** — a lamplighter goes out to sift the ash at the Fallen Hall and an angler fishes Foxglove Pond, alongside r117's mourners; they kneel, fish and bow rather than stand, talk to you there, and notice you sifting or skimming a stone |
 | r117 | **the mourners** — each day two residents whose family has a legible headstone walk out through a gate to the Old Graveyard, keep the Still Hours at the stone and walk home at the Ember Watch; residents walk on the terrain outside the wall; a context-recovery reload no longer buries its own message |
 
-**r111 is the lighting upgrade the owner asked for** ("fully open to a lighting
+**r111 is the lighting upgrade I asked for** ("fully open to a lighting
 upgrade or something of the sort"). §2 "Lighting" has how it works; the
 before/after screenshots are in `tools/probes/reference-r110/` and
-`tools/probes/reference-r111/`. Then the owner asked for bloom, which is r112
-(§2 "Bloom"; shots in `tools/probes/reference-r112/`). **The owner had not yet
+`tools/probes/reference-r111/`. Then I asked for bloom, which is r112
+(§2 "Bloom"; shots in `tools/probes/reference-r112/`). **I had not yet
 given a verdict on either look when this was written** — if they want it
 brighter, darker, warmer, cooler or less glowy, the knobs are `LAMP_GAIN`,
 `LAMP_REACH`, `LAMP_GLOW`, the `LIGHTING` table and `BLOOM`, and
@@ -6032,7 +6032,7 @@ file (see its header).
 nearer range (`lampLight`'s fourth argument) so their foot is an orange pool,
 not a white disc; dusk and ember were shot at all nine standpoints; Wardens,
 Long Night and Ember Hour were looked at. Bloom deliberately skips cyan and
-green light (§2), so low-temperature spells do not glow — say so if the owner
+green light (§2), so low-temperature spells do not glow — say so if me
 notices.
 
 **Probes** live in `tools/probes/` and run through the harness
@@ -6090,14 +6090,14 @@ stood) and suspicions S3 (`probe-bloom` now measures the glow against a card of
 its own) and S4 (Wardens' hall targets). One is left on purpose: **F10**, the
 z = −42 lane running into the cathedral — the fix (the cathedral and spires in
 `LANDMARK_LOTS`) changes the road list the infill walks, which reshuffles every
-house after that street in the seeded order, so it is the owner's call.
+house after that street in the seeded order, so it is my call.
 
-**Still open, in rough priority:** the owner's verdict on r111's light, r112's
+**Still open, in rough priority:** my verdict on r111's light, r112's
 bloom, r113's homes, r114's residents at home and r115's walking city; F10
 above; the installers in `app/dist/` (never answered, and deleting them is the
 owner's call); shops as rooms rather than frontages (a change to r109's design,
-so the owner's call); a human play session of a variant (the scripted soak found
-one bug, not the balance); whether the owner wants more happening outside the
+so my call); a human play session of a variant (the scripted soak found
+one bug, not the balance); whether I want more happening outside the
 walls than r118's mourners, lamplighter and angler (nobody goes to the stones);
 **the balance work in the working tree below**, tuned and measured but
 unshipped, and Wardens' pace, which is still unmeasured.
@@ -6225,7 +6225,7 @@ and handcarts.** Everything from here to the next rule shipped in r125,
 alongside GPT's material/resident pass (renderScale 0.82, anisotropy 16,
 retuned bloom, new resident models) that was already in the same live file.
 
-- **The owner's street-logic report.** Roads that lead nowhere, two lanterns side by
+- **My street-logic report.** Roads that lead nowhere, two lanterns side by
   side, a lantern in front of a door. `tools/probes/probe-street-logic.js` counts
   them (it reads `EMBER.kit`: fronts, lanterns, lots, shops, roads, rings, which
   is exposed on purpose). Before: 237 lanterns, 12 pairs closer than 6 m, 18
@@ -6304,7 +6304,7 @@ retuned bloom, new resident models) that was already in the same live file.
   `probe-street-logic`, `probe-look-deadends`, `probe-look-roadends`,
   `probe-carts`, `probe-bare-ground`, `probe-teleport-hitch`.
 
-**r125 (2026-09-21): the terrace walk is baked, not generated.** The owner's
+**r125 (2026-09-21): the terrace walk is baked, not generated.** My
 own instruction, verbatim: *"Scrap the generator and work on just making the
 map the best possible version of itself."* `innerInfill()`'s two loops (the
 street-frontage walk and the ring-boulevard walk) used to roll `worldRandom()`
@@ -6368,7 +6368,7 @@ for honesty: booting r125 against a genuinely fresh profile (`HARNESS_PROFILE`
 pointed at an empty directory, a new `WORLD_SEED`) gives a different city
 (`shops=112 shopSum=814364 residentHomes=-755330 parcels=97`) — because
 residents, wilderness, plant life and city clutter are **not** baked yet and
-are still pure functions of `WORLD_SEED`. For the owner's own save this is
+are still pure functions of `WORLD_SEED`. For my own save this is
 academic (the seed there is already fixed and always has been); it matters
 only as the honest scope of what "the generator" still does. Baking those
 systems the same way is the natural next phase — not started here.
@@ -6411,7 +6411,7 @@ The notes below are older: they shipped in r121 and are kept as the record.
 - **New probes**: `probe-balance-emberfall`, `-longnight`, `-wardens`,
   `-emberhour`, `probe-tour` (18 standpoints), `probe-orphan-props`,
   `probe-doors-standing-alone`.
-- **The door standing in a field, explained.** The owner saw one on
+- **The door standing in a field, explained.** I saw one on
   2026-09-19; it is an Ember Hour sealed arch — two posts and a lintel with
   nothing behind them, unlit while the hour is shut, and there are twelve
   around the city. The base game is clean: across seven worlds every one of
@@ -6442,7 +6442,7 @@ The notes below are older: they shipped in r121 and are kept as the record.
   the trip usefully. It zips to 9.2 MB if it has to be sent anywhere.
 
 **Shelved:** the
-Dr. Dabber preset index (needs a hardware capture; the owner has no time to
+Dr. Dabber preset index (needs a hardware capture; I have no time to
 probe the device, 2026-09-14).
 
 ---
@@ -6531,7 +6531,7 @@ ACES filmic tone mapping at exposure 1.12, as before.
 How it got here: r110 moved to r186 behind an **r128-look layer** in `entry.js`
 — colour management off, r128's π and linear light falloff patched back into
 `ShaderChunk.lights_pars_begin`, lights defaulting to decay 1 — which held the
-look to within 0.55–0.78/255 of r109. The owner asked for a lighting upgrade,
+look to within 0.55–0.78/255 of r109. I asked for a lighting upgrade,
 and r111 removed the layer and retuned the game. The r110 archive is the last
 build with it. **Do not bring it back to fix a brightness problem**: every
 light in the game and the variants is tuned for physical light now, and the
@@ -6758,11 +6758,11 @@ Eight steps, in order. Skipping any of them has cost a revision before.
    `.github/workflows/publish-revisions.yml` then makes its dated commit, its
    tag and its GitHub release with the game file attached, and brings any
    release whose notes changed up to date. It keeps what is already published.
-   **Every revision is its own release** (the owner, 2026-10-07): check that
+   **Every revision is its own release** (me, 2026-10-07): check that
    the release for the new tag is there, with its file.
 8. **Main** (since r173) — fast-forward `main` to the branch:
    `git push origin origin/<branch>:refs/heads/main`, no force. `main` has no
-   protection and needs no pull request (the owner, 2026-10-07: "do it
+   protection and needs no pull request (me, 2026-10-07: "do it
    yourself"). It was fast-forwarded from r160 to r173 that day; the
    workflow ran again on `main`, kept all 161 releases and built nothing new.
 
@@ -7288,7 +7288,7 @@ Peak stops connecting after an update; Puffco ships firmware through its
 app (Puffco Connect, updated 2026-09-18), and the community catches up
 later.
 
-- The owner's own Peak, `docs/bt (Puffco BLE protocol writeup).pdf`: a
+- My own Peak, `docs/bt (Puffco BLE protocol writeup).pdf`: a
   `chrome://bluetooth-internals` dump of 2026-08-17. Two Puffco services,
   Lorax (`e276967f`: version, command, reply, event) and PUP (`420b9b40`:
   app version, serial, a trigger), no legacy service.
@@ -7324,7 +7324,7 @@ refusal) → firmware read. Nothing written but the commands themselves.
 > **`b9` is the entire settings block** — preset, light mode, auto shut-off,
 > temperature unit, session, haptics, extend, brightness. It must be rebuilt
 > from the last `a9`, never from a constant. A frozen body shipped for four
-> revisions and was overwriting the owner's settings, including their
+> revisions and was overwriting my settings, including their
 > temperature unit, on every preset press. `B9_FROM_STATE` maps the fields —
 > the offsets differ between the two frames. `tools/test-switch-b9.js` guards
 > it.
@@ -7343,7 +7343,7 @@ the device. Replayed log frames are painted but never become the device state.
 The raw-write box takes one or two hex digits per byte and nothing else. Proven
 against the audit's in-page mock device and checked by `test-switch-b9.js`.
 
-Open, and **shelved by the owner on 2026-09-14** (no time to probe the device):
+Open, and **shelved by me on 2026-09-14** (no time to probe the device):
 the preset index. Vendor *writes* guard 1–5 and send the value unchanged;
 vendor *reads* dispatch 0-based. Both cannot be true. One capture of the vendor
 app changing a preset temperature settles it — until then nothing writes to a
@@ -7376,7 +7376,7 @@ Never invent a lineage or a breeder. Where sources disagree, the note says so.
 
 `INITIAL_WAX_STOCK` only seeds an empty ledger, once. **A jar that arrives later
 goes in `WAX_ARRIVALS`** with a unique id, and `receiveWaxArrivals()` delivers it
-to an existing ledger exactly once — so if the owner deletes it, it stays
+to an existing ledger exactly once — so if I delete it, it stays
 deleted. Tree Flip (2026-09-13) was the first.
 
 ---
@@ -7482,9 +7482,9 @@ how r132 ended up doing the work twice:
 > `make-ico.js` once produced a white circle: un-premultiply had `k=(n*255)/a`
 > instead of `255/a`, an extra factor of n on every size.
 
-### The look the owner is aiming at (2026-09-21)
+### The look I am aiming at (2026-09-21)
 
-The owner sent two reference clips — *"these types of AI dark fantasy videos
+I sent two reference clips — *"these types of AI dark fantasy videos
 peak my interest... sort of change my graphics to match these videos.
 Especially npcs"* — and asked for frames pulled out of them. Stills are in
 `tools/video-frames/reference/`: four from a first-person night forest walk
@@ -7542,7 +7542,7 @@ atmosphere with depth — and leave the polygon budget where it is.
 ### Making assets — read this before modelling anything (2026-09-19)
 
 Everything in Vaneth is generated in code: boxes, cylinders and cones with
-hand-drawn canvas textures, merged into static batches. The owner is opening
+hand-drawn canvas textures, merged into static batches. I am opening
 this up to modelled assets, made with **Blender driven headlessly** — a Python
 script, `blender --background --python <script>.py`, exporting `.glb` — and
 intends to have more than one agent working on them. The rules below are what
@@ -7571,7 +7571,7 @@ buying back (§4, "Performance levers").
 - `probe-homes` for the seeded layout fingerprint: **anything that changes
   where buildings stand changes the fingerprint**, which means the city
   reshuffles and every saved home, shop and resident tie moves with it. Do not
-  do that without the owner asking for it.
+  do that without I asking for it.
 - `check-variants.js` — all six variants are the live build plus a layer, so an
   asset that breaks the base breaks six builds.
 
@@ -7637,7 +7637,7 @@ paving nodes — is unaffected by this rule and stays procedural.
 
 ### The city programme — what "fleshed out and alive" means here (2026-09-19)
 
-The owner wants Vaneth remade into a city that reads the way an Elder Scrolls
+I want Vaneth remade into a city that reads the way an Elder Scrolls
 city does: dense, hand-made, and full of people doing things. That is a
 programme of revisions, not a revision, and it is meant to be worked by several
 agents at once. The order below is deliberate — each stage stands on its own and
@@ -7746,7 +7746,7 @@ seeded so the same seed rebuilds the same Vaneth. Two honest paths:
 - **A bespoke city.** A modelled Vaneth means hand-authoring collision, the nav
   grid, doors, shop fronts and home interiors to match it, and giving up seeds
   and the layout fingerprint. It is a rewrite of §4, not an asset job, and it
-  should not be started without the owner saying so in as many words.
+  should not be started without I saying so in as many words.
 
 ---
 
@@ -7796,7 +7796,7 @@ anything is at stake.
   4.2), so the waves climb faster. The layer's own idea is that lamplight burns
   them and the lit streets are the safe ones; as played, the lamps are a
   formality and the dark is where the hunting is. The citadel quarter really is
-  a refuge: nothing spawned there in 30 s. Levers, if the owner wants them:
+  a refuge: nothing spawned there in 30 s. Levers, if I want them:
   `BOLT_RANGE`/bolt damage (22) against `LAMP_BURN` (9.5/s), wraith `speed`
   (1.5–2.4 + 0.07 a wave) against a walk of 8, and there is no cast cooldown
   at all — `onAttack` fires on every press.
@@ -7944,7 +7944,7 @@ Honest list, checked against r107 rather than inherited.
   the r114 audit), none in the road itself (`inRoad: 0`). Most are buildings,
   not props, and most reach 4 units or more; 41 colliders stand on at least a
   square metre of paving, the worst the cathedral, which the z = −42 lane runs
-  straight into (audit F10, left for the owner: fixing it reshuffles the city).
+  straight into (audit F10, left for my note: fixing it reshuffles the city).
 - **Losing the WebGL context reloads the page** (audit F15). Since r116 the
   page keeps where you stood in sessionStorage for that one reload and puts you
   back there — within two minutes, in the same world, on clear ground — so a
@@ -7992,7 +7992,7 @@ Honest list, checked against r107 rather than inherited.
   animated objects on the CPU and a matrix copy a frame. The batch is sized at
   build: residents created later draw themselves, unbatched.
 - **The Switch preset index is unresolved and shelved.** It blocks writing
-  temperatures and needs one hardware capture; on 2026-09-14 the owner shelved
+  temperatures and needs one hardware capture; on 2026-09-14 I shelved
   it — no time to probe the device. Do not pick it up unless they ask.
 - **`app/dist/` holds 56 installers, about 5.5 GB (r120).** Asked about twice,
   never answered — so nothing has been deleted. (r116's failed builds below
@@ -8019,7 +8019,7 @@ The short version:
 else; small bounded features already on the board; dead code and stale docs;
 tuning named constants; new probes and audits.
 
-**Not without the owner awake:**
+**Not without me awake:**
 
 - Deleting anything in `revisions/`, `snapshots/` or `assets/`
 - Architectural rewrites — rescaling the city, replacing collision,

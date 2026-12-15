@@ -516,7 +516,7 @@ guessed at.
                           settings block, and Emberwatch had been sending a body
                           frozen from one capture, writing that evening's light
                           mode, brightness, auto-shut-off, haptics and temperature
-                          unit over the owner's own every time a preset was
+                          unit over my own every time a preset was
                           pressed. It builds from the live state frame now.
                           The panel names every frame type instead of shouting
                           UNEXPECTED, and the raw-write preview names the opcode —
@@ -611,7 +611,7 @@ guessed at.
                           fewer triangles, frame time level. Every probe from
                           r107-r109, the runtime audit, all six variants and the
                           Bluetooth smoke test pass on r186.
-    Sep 13     r111       physical light. The owner asked for a lighting
+    Sep 13     r111       physical light. I asked for a lighting
                           upgrade, so the r128-look layer r110 had kept alive
                           was retired and the city relit for physically based
                           light: colour management on, inverse-square lamps, no
@@ -673,7 +673,7 @@ guessed at.
                           disc. The runtime audit's North Ward "failure" was the
                           audit standing inside a shop. probe-soak played the
                           base and all six variants for four minutes each.
-                          Dr. Dabber preset work shelved by the owner.
+                          Dr. Dabber preset work shelved by me.
     Sep 14     r114       people at home. Up to three residents live in each
                           walk-in home, those whose address is nearest its
                           door, and in the still hours they walk to that door
@@ -692,7 +692,7 @@ guessed at.
                           background agent on r113) found 16 things; this fixes
                           13. Switch 2: Start and Stop sent a remembered preset
                           of 3, and a half-failed connect could still write the
-                          frozen capture body over the owner's settings — both
+                          frozen capture body over my settings — both
                           gone; writes wait for the device's state; raw writes
                           parse one byte at a time, so "-48" is no longer a
                           disguised factory reset. Residents: 144 were parked on
@@ -773,7 +773,7 @@ guessed at.
                           better than the lit street, which is the opposite of
                           its own design; Emberfall's ember read 100% at every
                           brazier it lit, 24 of 32 in fifteen minutes. Both
-                          verdicts are the owner's to act on. EMBER.findPath
+                          verdicts are mine to act on. EMBER.findPath
                           lets a probe walk the streets like someone who knows
                           them. The resident grid stopped rebuilding a few
                           hundred arrays a frame, which took The Long Night's
@@ -853,7 +853,7 @@ guessed at.
                           Vaneth: 39,417 solids. It found 42 trade signs whose
                           bracket never touched the board it was supposed to
                           carry, hanging at eye level on every shopfront; the
-                          tavern light the owner reported by name, floating a
+                          tavern light I reported by name, floating a
                           metre above the bar; the same fault in the refuge's
                           tool shelf; and 33 boxes built with no material at
                           all, because compileDistrict never copied the
@@ -866,7 +866,7 @@ guessed at.
                           recorded in PROJECT.md so they are not walked
                           again — the largest being a stuck-NPC test that did
                           not exclude residents who were indoors at home.
-    Sep 22     r134       people in the square. The owner's note on r133 was
+    Sep 22     r134       people in the square. My note on r133 was
                           that the residents look weird, and that r133 had
                           been thinking functionally where they were thinking
                           aesthetically. Both were true: the residents walked
@@ -887,7 +887,7 @@ guessed at.
                           had quietly spoiled every look-at screenshot of the
                           session: the camera's forward vector is the
                           negation of the one residents face along. The
-                          market was thickened at the owner's request — it
+                          market was thickened at my request — it
                           had twenty stalls and bays with counters, awnings,
                           stock and lanterns, and nobody at a single one of
                           them. Sixteen market people later the plaza holds
@@ -897,7 +897,7 @@ guessed at.
                           away from other bodies, so anyone stuck in geometry
                           alone had no escape. Wedged 2 to 0, clumps 0, 319
                           of 342 walking.
-    Sep 23     r135       the crowd parts. The owner went AFK in the market and
+    Sep 23     r135       the crowd parts. I went AFK in the market and
                           came back unable to move in any direction: npcBlocked
                           made a resident exactly as solid as masonry, tested
                           per axis, so a crowd that closes around you is a
@@ -929,7 +929,7 @@ guessed at.
                           edges, each built around one preset camera angle —
                           entirely as aBox/aCyl/aCone calls with hand-tuned
                           rotations, the exact pattern this project moved away
-                          from for the city itself back at r121. The owner
+                          from for the city itself back at r121. I
                           found it on foot: two motionless figures sitting on
                           their own walkway outside a gate, eleven lamps where
                           four belonged, and — worst — a bridge over no water
@@ -960,7 +960,7 @@ guessed at.
                           the source file.
                           Verified: 0 dead functions, 0 new road obstructions,
                           352 residents, 6/6 variants, smoke clean.
-    Sep 27     r141       quiet road. The owner: "in your screenshot alone,
+    Sep 27     r141       quiet road. My note: "in your screenshot alone,
                           I'm seeing nonsense in the road." Three wrong
                           answers before the right one. Not the standing-
                           stones ring 26 m off — its crystal and hidden light
@@ -1319,7 +1319,7 @@ guessed at.
                           and tubed surfaces with pattern coordinates,
                           colours in the vertices, one material; a look per
                           resident from their name, people and trade, and
-                          hand-made looks for the characters in the owner's
+                          hand-made looks for the characters in my
                           reference videos; knees, used by the walk and the
                           poses; a far version built at low detail. The
                           hooded watcher and the two Skywatch companions are
@@ -1458,7 +1458,7 @@ guessed at.
                           skip any hall's footprint. Verified: audits, unit
                           tests, diagnostics against r181, 60 hall shots and
                           street views, boot time, variants 6/6, smoke.
-    Nov 22     r181       The green glass. The five taverns after the owner's
+    Nov 22     r181       The green glass. The five taverns after my
                           tavern frame, the first step of the city
                           programme's interiors: baked flagstone floors
                           (tools/assets/tavern-textures.py, inlined by the
@@ -1503,7 +1503,7 @@ guessed at.
                           diagnostics against r176, boot time, variants 6/6,
                           smoke.
     Nov 17     r176       The wizard remade. The Veilscar vista rebuilt
-                          after the owner's reference image: Orren remade as
+                          after my reference image: Orren remade as
                           one smooth, textured Blender figure (13,308
                           triangles, a baked 1024 px atlas); the ruin moved
                           back and raised, with a crag for him to stand on
@@ -1571,7 +1571,7 @@ guessed at.
                           in-game shots, audits, variants 6/6, smoke.
     Oct 4      r169       Faces in the form. The faces had been outlines
                           painted on a tile over a smooth head, with a tube
-                          for a nose: decals, the owner said, "like
+                          for a nose: decals, I said, "like
                           stickers". Now sculpted into the head's surface
                           (sockets, brow, nose, lips, cheeks, chin), with
                           eyeballs under lids and a lash line, and the paint
@@ -1597,7 +1597,7 @@ guessed at.
                           progress on Windows is waited for. Verified:
                           simulated Peaks, studio and in-game shots,
                           audits, variants 6/6, smoke.
-    Oct 3      r166       Faces and figures. Heads redrawn after the owner's
+    Oct 3      r166       Faces and figures. Heads redrawn after my
                           reference frames: a round wide skull, a small chin
                           forward, all thirty-two faces repainted with large
                           eyes (iris, pupil, catchlights, lashes, crease),
@@ -1680,7 +1680,7 @@ guessed at.
                           its existing limb mesh; held props sit behind the
                           grip. Scholar books now show a page face and sit
                           below the chest. City/interior work untouched.
-    Sep 22     r128       rooms you can see. The owner: "there's weird
+    Sep 22     r128       rooms you can see. My note: "there's weird
                           clipping in all the interiors." Not clipping — one
                           point lamp per room, physical falloff, so the shelf
                           beside it blew out and the floor three metres away
@@ -1688,14 +1688,14 @@ guessed at.
                           now: dim, wide, cool, high, budgeted exactly like
                           the first and only alive while you are inside.
                           Warm pool against cold fill, which is the grammar
-                          the owner's reference clips use. Found while fixing
+                          my reference clips use. Found while fixing
                           it: the street kit's glTF callback could reach
                           shaderWarmMs before that `let` had been evaluated,
                           killing every kit piece — door surrounds, frames,
                           banners, the lot — with nothing but a console
                           warning. Declared early now. That race means some
                           sessions have been running with the kit missing.
-    Sep 21     r127       one shop, everywhere. The owner's own screenshots,
+    Sep 21     r127       one shop, everywhere. My own screenshots,
                           fixed: the Great Hall's generic wall-and-floor
                           clutter pass (barrels, crates, sacks — the same set
                           any tavern gets) is skipped now that the hall has
@@ -1712,7 +1712,7 @@ guessed at.
                           change, not drift; parcels and resident addresses
                           untouched, and both numbers repeat exactly across
                           two runs and a fresh seed.
-    Sep 21     r126       nothing left to roll. The owner: "I don't even want
+    Sep 21     r126       nothing left to roll. My note: "I don't even want
                           any part generated." The two remaining systems that
                           move where anything stands — 268 outer residents
                           walked down every arterial street, and the district
@@ -1782,7 +1782,7 @@ guessed at.
   roughly 1,400 buildings. Shops and workshops are still facades.
 - The inlined Three.js runtime is r186 (since r110), physically lit (r111).
 - The z = −42 lane runs into the cathedral (2026-09-14 audit, F10): the fix
-  reshuffles the seeded city, so it waits for the owner.
+  reshuffles the seeded city, so it waits for me.
 - **r85/r86 changed the scale of the world.** Measured at the north gate spawn:
 
         r84   ~2,800 calls   ~940,000 tris   ~10,000 colliders   208 residents
@@ -1880,7 +1880,7 @@ guessed at.
   published figure of 2,644 / 817k for r76 was never actually measured and was
   wrong.
 - Live Peak Pro pairing now works against real hardware and has been confirmed
-  by the owner: pairing, authentication, profile writes and heat cycles all
+  by my note: pairing, authentication, profile writes and heat cycles all
   exercised on an actual Peak Pro (2026-09-02). Note this was impossible before
   r76 — main.js called preventDefault() on select-bluetooth-device and nothing
   in the renderer ever answered the callback, so requestDevice() never settled
